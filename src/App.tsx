@@ -510,9 +510,16 @@ export default function App() {
                         className="block rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-subtle)]/40 p-3.5 transition-colors hover:border-[var(--accent-sage)]/40"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono-code text-xs font-semibold text-[var(--text-primary)]">
-                            {item.repo}
-                          </span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono-code text-xs font-semibold text-[var(--text-primary)]">
+                              {item.repo}
+                            </span>
+                            {item.stars && (
+                              <span className="rounded-full bg-amber-500/15 px-2 py-0.5 font-mono-code text-[10px] font-bold text-amber-600 dark:text-amber-300">
+                                ⭐ {item.stars}
+                              </span>
+                            )}
+                          </div>
                           <span className="rounded-full bg-[#2F855A]/15 px-2 py-0.5 text-[10px] font-bold text-[#2F855A] dark:text-[#7CE0A8]">
                             MERGED
                           </span>

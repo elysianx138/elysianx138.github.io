@@ -47,39 +47,48 @@ export const INDIE_GAMES = [
 
 export const OPEN_SOURCE_PRS = [
   {
+    repo: 'maziyarpanahi/openmed',
+    stars: '6.1k',
+    url: 'https://github.com/maziyarpanahi/openmed/pull/564',
+    pr: 'PR #564 · Add docker-compose.yml with HuggingFace cache volume & healthcheck',
+  },
+  {
     repo: 'NovaCode37/Prism-platform',
+    stars: '242',
     url: 'https://github.com/NovaCode37/Prism-platform',
     pr: 'Add /api/health endpoint for uptime monitoring',
   },
   {
     repo: 'TianciJ/RAG-CHAT',
-    url: 'https://github.com/TianciJ/RAG-CHAT',
-    pr: 'Fix config.py + sqlite checkpoint graph compatibility',
+    stars: '',
+    url: 'https://github.com/TianciJ/RAG-CHAT/pull/2',
+    pr: 'PR #2 · Fix config.py & sqlite checkpoint graph compatibility',
   },
   {
     repo: 'helloalp/helloalp.github.io',
-    url: 'https://github.com/helloalp/helloalp.github.io',
-    pr: 'Add Docker support + rewrite README',
+    stars: '',
+    url: 'https://github.com/helloalp/helloalp.github.io/pull/1',
+    pr: 'PR #1 · Add Docker support & rewrite README',
   },
 ]
 
 export const GITHUB_EXPERIMENTS = [
   {
+    name: 'awesome-extracting-asset-skill',
+    emoji: '🧩',
+    desc: 'Open-source Agent Skill: Universal Base + Style Pack + Zero-PNG live showroom.',
+    url: 'https://github.com/elysianx138/awesome-extracting-asset-skill',
+  },
+  {
+    name: 'Mini_Dispatch',
+    emoji: '🤖',
+    desc: 'Multi-robot inspection dispatch simulator (ROS2 cluster scheduling abstraction).',
+    url: 'https://github.com/elysianx138/Mini_Dispatch',
+  },
+  {
     name: 'Linux-system-lab',
     emoji: '🐧',
     desc: 'Hands-on C++ and Linux systems learning notes.',
-    url: 'https://github.com/elysianx138',
-  },
-  {
-    name: 'North-star-of-CS',
-    emoji: '📚',
-    desc: 'Personal CS study journal — C++, Redis, Docker.',
-    url: 'https://github.com/elysianx138',
-  },
-  {
-    name: 'Chat_Agent',
-    emoji: '🤖',
-    desc: 'Small RAG & MCP Q&A experiment in FastAPI.',
     url: 'https://github.com/elysianx138',
   },
   {
