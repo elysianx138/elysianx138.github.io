@@ -202,3 +202,13 @@
   border-top: 1px dashed var(--border-soft);
   margin: 2.4em 0;
 }
+
+.prose-creator img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.8em auto;
+  border-radius: 1rem;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+}
