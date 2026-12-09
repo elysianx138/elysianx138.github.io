@@ -7,7 +7,7 @@ emoji: 🏝️
 accent: amber
 ---
 
-![From Zero to My 3rd Game — extracting-asset-skill](./images/extracting-asset-skill/cover.png)
+![From Zero to My 3rd Game — extracting-asset-skill](./images/extracting-asset-skill/cover.jpg)
 
 ## 1. Why I Built This
 
@@ -44,7 +44,7 @@ The core idea is simple: scan the project, confirm what to extract, and complete
 3. **Line-Number CLI Search (Zero Blind Scanning)** — Every asset library auto-generates `assets-catalog.json` + `search_assets.py`. The AI queries the index first to grab exact file paths and line numbers (e.g., `L78`), reads only what it needs, and uses `--sync-lines` to guarantee zero broken paths. In *Drift Diary*, this manages 44 UV-less procedural Three.js 3D components — completely eliminating context window bloat.
 4. **Zero-PNG Live Interactive Showroom (`showroom/gallery.html`)** — Not a single `.png` screenshot is stored in the repo. Humans get a live browser preview page pointing directly to the real source code — tweak one line, hit refresh, spin 3D models 360°, and click buttons to test their feel live. Meanwhile, the AI only ever reads the JSON index with zero context overhead.
 
-![Agent Skills Workflow](./images/extracting-asset-skill/workflow.png)
+![Agent Skills Workflow](./images/extracting-asset-skill/workflow.jpg)
 
 > Now I maintain everything in one local central library: 3D with 3D, UI with UI, compounding by domain. I'm increasingly convinced that in the AI era of indie game dev, the real moat isn't "writing one fancy prompt" — it's whether every finished game compounds into the foundation for your next one.
 
@@ -54,7 +54,7 @@ The core idea is simple: scan the project, confirm what to extract, and complete
 
 All 44 procedural 3D assets extracted from my 3rd game, *Drift Diary*, archived and searchable in one click:
 
-![44 procedural 3D assets from Drift Diary](./images/extracting-asset-skill/3d-assets.png)
+![44 procedural 3D assets from Drift Diary](./images/extracting-asset-skill/3d-assets.jpg)
 
 Universal UI base extracted from my 2nd and 3rd games, supporting instant switching between `enamel-lab` and `cozy-glass` skins:
 
