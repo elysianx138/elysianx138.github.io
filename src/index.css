@@ -212,3 +212,32 @@
   border: 1px solid var(--border-soft);
   box-shadow: var(--shadow-card);
 }
+
+.prose-creator table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.8em 0;
+  font-size: 0.92rem;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+}
+
+.prose-creator th {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose-creator td {
+  padding: 0.7rem 1rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.prose-creator tr:last-child td {
+  border-bottom: none;
+}
