@@ -1,0 +1,106 @@
+export const PROFILE = {
+  handle: 'elysianx',
+  name: 'elysianx',
+  tagline: 'CS Undergraduate · Indie Game Dev · Writer',
+  location: 'Hong Kong',
+  status: 'Making cozy browser games & writing notes in HK',
+  bio: 'CS undergrad based in Hong Kong. I make small, colorful browser games on itch.io, write essays about engineering and life, and tinker with C++, Linux, and occasional web experiments.',
+  links: {
+    eido: 'https://eidooc.com',
+    github: 'https://github.com/elysianx138',
+    twitter: 'https://twitter.com/johnchenmOwn',
+    devto: 'https://dev.to/elysianx138/',
+    itch: 'https://elysianx1f.itch.io',
+    email: 'mailto:elysianx138@gmail.com',
+  },
+}
+
+export const INDIE_GAMES = [
+  {
+    title: 'Derpy Blobs',
+    desc: 'A squishy, physics-based cozy blob-merge puzzle game built for instant browser joy and tactile bounce.',
+    tag: 'Physics Puzzle',
+    emoji: '🫧',
+    accentBg: 'from-[#E85D4A]/15 to-[#F27260]/5',
+    badgeClass: 'bg-[#E85D4A]/15 text-[#D44A37] dark:text-[#F89687]',
+    url: 'https://elysianx1f.itch.io',
+  },
+  {
+    title: 'Drift Diary',
+    desc: 'A tiny, meditative 3D floating island builder with warm atmospheric lighting and zero-stress pacing.',
+    tag: 'Cozy 3D',
+    emoji: '🏝️',
+    accentBg: 'from-[#2F855A]/15 to-[#4ADE80]/5',
+    badgeClass: 'bg-[#2F855A]/15 text-[#236B46] dark:text-[#7CE0A8]',
+    url: 'https://elysianx1f.itch.io',
+  },
+  {
+    title: 'DNA Evolution',
+    desc: 'Fast, experimental arcade browser game exploring playful evolutionary loops and quick restarts.',
+    tag: 'Arcade Experiment',
+    emoji: '🧬',
+    accentBg: 'from-[#6C5CE7]/15 to-[#8B7CF6]/5',
+    badgeClass: 'bg-[#6C5CE7]/15 text-[#5A4AD1] dark:text-[#B2A7FA]',
+    url: 'https://elysianx1f.itch.io',
+  },
+]
+
+export const OPEN_SOURCE_PRS = [
+  {
+    repo: 'NovaCode37/Prism-platform',
+    url: 'https://github.com/NovaCode37/Prism-platform',
+    pr: 'Add /api/health endpoint for uptime monitoring',
+  },
+  {
+    repo: 'TianciJ/RAG-CHAT',
+    url: 'https://github.com/TianciJ/RAG-CHAT',
+    pr: 'Fix config.py + sqlite checkpoint graph compatibility',
+  },
+  {
+    repo: 'helloalp/helloalp.github.io',
+    url: 'https://github.com/helloalp/helloalp.github.io',
+    pr: 'Add Docker support + rewrite README',
+  },
+]
+
+export const GITHUB_EXPERIMENTS = [
+  {
+    name: 'Linux-system-lab',
+    emoji: '🐧',
+    desc: 'Hands-on C++ and Linux systems learning notes.',
+    url: 'https://github.com/elysianx138',
+  },
+  {
+    name: 'North-star-of-CS',
+    emoji: '📚',
+    desc: 'Personal CS study journal — C++, Redis, Docker.',
+    url: 'https://github.com/elysianx138',
+  },
+  {
+    name: 'Chat_Agent',
+    emoji: '🤖',
+    desc: 'Small RAG & MCP Q&A experiment in FastAPI.',
+    url: 'https://github.com/elysianx138',
+  },
+  {
+    name: 'Eido (eidooc.com)',
+    emoji: '🎨',
+    desc: 'Private AI art & OC storytelling side project.',
+    url: 'https://eidooc.com',
+  },
+]
+
+export const TECH_STACK = [
+  'C++',
+  'Linux',
+  'Python',
+  'FastAPI',
+  'TypeScript',
+  'React',
+  'LangChain',
+  'MCP',
+  'Redis',
+  'Docker',
+  'SQLite',
+  'Git',
+]
