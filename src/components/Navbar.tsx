@@ -60,13 +60,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={() => onNavigate('home')}
           className="group flex items-center gap-2.5 rounded-full px-2.5 py-1 text-left transition-opacity hover:opacity-85"
         >
-          <motion.span
-            whileHover={{ rotate: 18, scale: 1.1 }}
+          <motion.img
+            src="./avatar.jpg"
+            alt="elysianx avatar"
+            whileHover={{ rotate: 10, scale: 1.12 }}
             transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#E85D4A] to-[#6C5CE7] text-sm font-bold text-white shadow-sm"
-          >
-            e
-          </motion.span>
+            className="h-8 w-8 rounded-full border border-[var(--border-soft)] object-cover shadow-sm"
+          />
           <span className="font-display text-base font-bold tracking-tight text-[var(--text-primary)]">
             elysianx
           </span>

@@ -159,13 +159,22 @@ export default function App() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-card)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)] shadow-sm"
+                className="mb-6 flex flex-wrap items-center gap-3.5"
               >
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-sage)] opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-sage)]" />
-                </span>
-                {PROFILE.status}
+                <motion.img
+                  src="./avatar.jpg"
+                  alt="elysianx"
+                  whileHover={{ rotate: -6, scale: 1.08 }}
+                  transition={{ type: 'spring', stiffness: 360, damping: 16 }}
+                  className="h-14 w-14 rounded-2xl border-2 border-[#6C5CE7]/35 object-cover shadow-md"
+                />
+                <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-card)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)] shadow-sm">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-sage)] opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-sage)]" />
+                  </span>
+                  {PROFILE.status}
+                </div>
               </motion.div>
 
               <motion.h1
@@ -534,13 +543,20 @@ export default function App() {
             {/* FOOTER */}
             <footer className="mt-12 border-t border-[var(--border-soft)] pt-10">
               <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-                <div>
-                  <div className="font-display text-lg font-bold text-[var(--text-primary)]">
-                    elysianx · Hong Kong 🇭🇰
+                <div className="flex items-center gap-3">
+                  <img
+                    src="./avatar.jpg"
+                    alt="elysianx"
+                    className="h-10 w-10 rounded-xl border border-[var(--border-soft)] object-cover shadow-sm"
+                  />
+                  <div>
+                    <div className="font-display text-lg font-bold text-[var(--text-primary)]">
+                      elysianx · Hong Kong 🇭🇰
+                    </div>
+                    <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                      Always learning, always shipping.
+                    </p>
                   </div>
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">
-                    Always learning, always shipping.
-                  </p>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium text-[var(--text-secondary)]">

@@ -94,7 +94,14 @@ export const PostView: React.FC<PostViewProps> = ({ post, onBack }) => {
             <Clock className="h-4 w-4" />
             {post.readingTime}
           </span>
-          <span className="ml-auto font-mono-code text-xs">by @elysianx</span>
+          <span className="ml-auto inline-flex items-center gap-2 font-mono-code text-xs">
+            <img
+              src="./avatar.jpg"
+              alt="elysianx"
+              className="h-5 w-5 rounded-full border border-[var(--border-soft)] object-cover"
+            />
+            by @elysianx
+          </span>
         </div>
       </header>
 
