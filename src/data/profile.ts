@@ -8,7 +8,7 @@ export const PROFILE = {
   links: {
     eido: 'https://eidooc.com',
     github: 'https://github.com/elysianx138',
-    twitter: 'https://twitter.com/johnchenmOwn',
+    twitter: 'https://x.com/Elysianx1f',
     devto: 'https://dev.to/elysianx138/',
     itch: 'https://elysianx1f.itch.io',
     email: 'mailto:elysianx138@gmail.com',
