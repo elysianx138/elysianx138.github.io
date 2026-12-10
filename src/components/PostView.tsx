@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, Calendar, Clock, Gamepad2, ArrowUpRight, Heart } from 'lucide-react'
+import { GlassButton } from './liquid-glass'
 import { BlogPost } from '../lib/posts'
 import { PROFILE } from '../data/profile'
 
@@ -52,16 +53,17 @@ export const PostView: React.FC<PostViewProps> = ({ post, onBack }) => {
       />
 
       {/* Back Button */}
-      <motion.button
-        type="button"
-        onClick={onBack}
-        whileHover={{ x: -4 }}
-        whileTap={{ scale: 0.96 }}
-        className="mb-8 inline-flex items-center gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-card)] px-4 py-2 text-sm font-medium text-[var(--text-secondary)] shadow-sm transition-colors hover:text-[var(--text-primary)]"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Back to Studio
-      </motion.button>
+      <div className="mb-8">
+        <GlassButton
+          material="clear"
+          size="sm"
+          icon={<ArrowLeft className="h-4 w-4" />}
+          iconPosition="start"
+          onClick={onBack}
+        >
+          Back to Studio
+        </GlassButton>
+      </div>
 
       {/* Header */}
       <header className="mb-10">

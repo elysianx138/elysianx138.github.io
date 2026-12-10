@@ -13,9 +13,9 @@ import {
 } from 'lucide-react'
 import { Navbar } from './components/Navbar'
 import { TiltCard } from './components/TiltCard'
-import { MagneticButton } from './components/MagneticButton'
 import { DeskStickers } from './components/DeskStickers'
 import { PostView } from './components/PostView'
+import { GlassButton, GlassTabs, GlassBadge } from './components/liquid-glass'
 import { getAllPosts, getPostBySlug, BlogPost } from './lib/posts'
 import {
   PROFILE,
@@ -216,41 +216,49 @@ export default function App() {
                 {PROFILE.bio}
               </motion.p>
 
-              {/* Magnetic CTAs */}
+              {/* Liquid Glass Hero CTAs */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.22, duration: 0.45 }}
                 className="mt-8 flex flex-wrap items-center gap-3.5"
               >
-                <MagneticButton
-                  href={PROFILE.links.itch}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E85D4A] to-[#F27260] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#E85D4A]/25 transition-shadow hover:shadow-xl hover:shadow-[#E85D4A]/35"
+                <GlassButton
+                  asChild
+                  material="tinted"
+                  size="lg"
+                  icon={<ArrowUpRight className="h-4 w-4" />}
+                  className="bg-[#E85D4A] text-white"
                 >
-                  <Gamepad2 className="h-4 w-4" />
-                  Play My Games (itch.io)
-                  <ArrowUpRight className="h-4 w-4" />
-                </MagneticButton>
+                  <a href={PROFILE.links.itch} target="_blank" rel="noopener">
+                    <span className="inline-flex items-center gap-2">
+                      <Gamepad2 className="h-4 w-4" />
+                      Play My Games (itch.io)
+                    </span>
+                  </a>
+                </GlassButton>
 
-                <MagneticButton
+                <GlassButton
+                  material="clear"
+                  size="lg"
+                  icon={<BookOpen className="h-4 w-4 text-[var(--accent-coral)]" />}
+                  iconPosition="start"
                   onClick={() => handleNavigate('writing')}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-card)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] shadow-sm transition-colors hover:bg-[var(--bg-subtle)]"
                 >
-                  <BookOpen className="h-4 w-4 text-[var(--accent-coral)]" />
                   Read My Articles
-                </MagneticButton>
+                </GlassButton>
 
-                <MagneticButton
-                  href={PROFILE.links.github}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-soft)] bg-transparent px-5 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]"
+                <GlassButton
+                  asChild
+                  material="clear"
+                  size="lg"
+                  icon={<Github className="h-4 w-4" />}
+                  iconPosition="start"
                 >
-                  <Github className="h-4 w-4" />
-                  GitHub
-                </MagneticButton>
+                  <a href={PROFILE.links.github} target="_blank" rel="noopener">
+                    GitHub
+                  </a>
+                </GlassButton>
               </motion.div>
 
               {/* Playful Draggable Creator Desk Stickers */}
@@ -286,7 +294,13 @@ export default function App() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ delay: idx * 0.08, type: 'spring', stiffness: 220, damping: 24 }}
+                    className="relative"
                   >
+                    {idx === 0 && (
+                      <GlassBadge className="absolute -top-2.5 right-4 z-20 bg-[#E85D4A] text-white">
+                        Playable
+                      </GlassBadge>
+                    )}
                     <TiltCard
                       glowColor="rgba(232, 93, 74, 0.14)"
                       className={`h-full bg-gradient-to-br ${game.accentBg} p-6`}
@@ -355,32 +369,16 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Animated Tag Filter */}
-                <div className="flex flex-wrap gap-1.5">
-                  {allTags.map((tag) => {
-                    const active = selectedTag === tag
-                    return (
-                      <button
-                        key={tag}
-                        type="button"
-                        onClick={() => setSelectedTag(tag)}
-                        className={`relative isolate rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                          active
-                            ? 'text-white'
-                            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                        }`}
-                      >
-                        {active && (
-                          <motion.span
-                            layoutId="tag-pill"
-                            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                            className="absolute inset-0 z-0 rounded-full bg-[var(--accent-coral)] shadow-sm"
-                          />
-                        )}
-                        <span className="relative z-10">{tag}</span>
-                      </button>
-                    )
-                  })}
+                {/* Liquid Glass Tag Filter */}
+                <div className="max-w-full overflow-x-auto pb-1">
+                  <GlassTabs
+                    aria-label="Filter articles by tag"
+                    size="sm"
+                    value={selectedTag}
+                    onValueChange={setSelectedTag}
+                    options={allTags.map((tag) => ({ value: tag, label: tag }))}
+                    highlightClassName="bg-white dark:bg-neutral-700"
+                  />
                 </div>
               </div>
 

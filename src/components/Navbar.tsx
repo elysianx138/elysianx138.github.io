@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Moon, Sun, ArrowUpRight } from 'lucide-react'
+import { GlassTabs, GlassButton } from './liquid-glass'
 import { PROFILE } from '../data/profile'
 
 interface NavbarProps {
@@ -11,12 +12,12 @@ interface NavbarProps {
   isPostView: boolean
 }
 
-const NAV_ITEMS = [
-  { id: 'home', label: 'Studio' },
-  { id: 'games', label: 'Games' },
-  { id: 'writing', label: 'Writing' },
-  { id: 'lab', label: 'Lab' },
-]
+const NAV_OPTIONS = [
+  { value: 'home', label: 'Studio' },
+  { value: 'games', label: 'Games' },
+  { value: 'writing', label: 'Writing' },
+  { value: 'lab', label: 'Lab' },
+] as const
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
@@ -53,12 +54,12 @@ export const Navbar: React.FC<NavbarProps> = ({
       transition={{ type: 'spring', stiffness: 260, damping: 24 }}
       className="fixed top-4 right-0 left-0 z-50 flex justify-center px-4"
     >
-      <nav className="flex w-full max-w-4xl items-center justify-between rounded-full border border-[var(--border-soft)] bg-[var(--bg-card)]/85 px-3 py-2 shadow-[var(--shadow-card)] backdrop-blur-xl">
+      <nav className="flex w-full max-w-4xl items-center justify-between gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-card)]/80 px-3 py-2 shadow-[var(--shadow-card)] backdrop-blur-xl">
         {/* Brand */}
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          className="group flex items-center gap-2.5 rounded-full px-2.5 py-1 text-left transition-opacity hover:opacity-85"
+          className="group flex items-center gap-2.5 rounded-full px-2 py-1 text-left transition-opacity hover:opacity-85"
         >
           <motion.img
             src="./avatar.jpg"
@@ -71,49 +72,37 @@ export const Navbar: React.FC<NavbarProps> = ({
             elysianx
           </span>
           {hkTime && (
-            <span className="hidden items-center gap-1.5 rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 font-mono-code text-[11px] text-[var(--text-muted)] sm:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 font-mono-code text-[11px] text-[var(--text-muted)] md:inline-flex">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--accent-sage)]" />
               HK {hkTime}
             </span>
           )}
         </button>
 
-        {/* Nav Links */}
-        <div className="flex items-center gap-1">
-          {NAV_ITEMS.map((item) => {
-            const active = !isPostView && activeSection === item.id
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onNavigate(item.id)}
-                className={`relative isolate rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                  active
-                    ? 'text-[var(--text-primary)]'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 z-0 rounded-full bg-[var(--bg-subtle)]"
-                  />
-                )}
-                <span className="relative z-10">{item.label}</span>
-              </button>
-            )
-          })}
+        {/* Liquid Glass Travelling Lens Nav */}
+        <div className="flex items-center gap-2">
+          <GlassTabs
+            aria-label="Primary navigation"
+            size="sm"
+            value={isPostView ? null : activeSection}
+            onValueChange={(val) => onNavigate(val)}
+            options={NAV_OPTIONS}
+            highlightClassName="bg-white dark:bg-neutral-700"
+          />
 
-          <a
-            href={PROFILE.links.itch}
-            target="_blank"
-            rel="noopener"
-            className="ml-1 hidden items-center gap-1 rounded-full bg-[#E85D4A]/12 px-3.5 py-1.5 text-sm font-semibold text-[#D44A37] transition-all hover:bg-[#E85D4A] hover:text-white dark:text-[#F89687] dark:hover:text-white sm:inline-flex"
-          >
-            itch.io
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+          <div className="hidden sm:block">
+            <GlassButton
+              asChild
+              material="tinted"
+              size="sm"
+              icon={<ArrowUpRight className="h-3.5 w-3.5" />}
+              className="bg-[#E85D4A] text-white"
+            >
+              <a href={PROFILE.links.itch} target="_blank" rel="noopener">
+                itch.io
+              </a>
+            </GlassButton>
+          </div>
 
           {/* Theme Toggle */}
           <motion.button
@@ -121,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label="Toggle color theme"
             onClick={onToggleTheme}
             whileTap={{ scale: 0.9 }}
-            className="ml-1 flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-soft)] bg-[var(--bg-subtle)]/70 text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-soft)] bg-[var(--bg-subtle)]/70 text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
           >
             <AnimatePresence mode="wait" initial={false}>
               {isDark ? (
