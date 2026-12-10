@@ -62,9 +62,9 @@ export const Navbar: React.FC<NavbarProps> = ({
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-      className="fixed top-4 right-0 left-0 z-50 flex justify-center px-4"
+      className="fixed top-4 right-0 left-0 z-50 flex justify-center px-4 sm:px-8 lg:px-12"
     >
-      <nav className="flex w-full max-w-4xl items-center justify-between gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-card)]/80 px-3 py-2 shadow-[var(--shadow-card)] backdrop-blur-xl">
+      <nav className="flex w-full max-w-[1440px] items-center justify-between gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-card)]/80 px-4 py-2 shadow-[var(--shadow-card)] backdrop-blur-xl">
         {/* Brand + Morphing Dynamic Island Status Pill */}
         <div className="flex items-center gap-2">
           <button

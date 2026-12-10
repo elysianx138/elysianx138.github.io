@@ -161,118 +161,177 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className="mx-auto max-w-5xl px-5 pt-28 pb-24 sm:px-6"
+            className="mx-auto w-full max-w-[1440px] px-5 pt-24 pb-24 sm:px-8 lg:px-12"
           >
-            {/* HERO SECTION */}
-            <section id="home" className="pb-14 pt-4 sm:pt-8">
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                className="mb-6 flex flex-wrap items-center gap-3.5"
-              >
-                <motion.img
-                  src="./avatar.jpg"
-                  alt="elysianx"
-                  whileHover={{ rotate: -6, scale: 1.08 }}
-                  transition={{ type: 'spring', stiffness: 360, damping: 16 }}
-                  className="h-14 w-14 rounded-2xl border-2 border-[#6C5CE7]/35 object-cover shadow-md"
-                />
-                <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-card)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)] shadow-sm">
+            {/* FULL-VIEWPORT WIDESCREEN HERO */}
+            <section
+              id="home"
+              className="grid min-h-[84vh] items-center gap-10 py-8 lg:grid-cols-12 lg:gap-12"
+            >
+              <div className="lg:col-span-7">
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                  className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-card)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)] shadow-sm"
+                >
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-sage)] opacity-75" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-sage)]" />
                   </span>
                   {PROFILE.status}
-                </div>
-              </motion.div>
+                </motion.div>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.08, type: 'spring', stiffness: 220, damping: 24 }}
-                className="font-display text-4xl leading-[1.12] font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl"
-              >
-                Hi, I&apos;m elysianx.
-                <br />
-                I make{' '}
-                <span className="relative inline-block text-[var(--accent-coral)]">
-                  cozy games &amp; notes
-                  <svg
-                    viewBox="0 0 320 18"
-                    fill="none"
-                    className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
+                <motion.h1
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.08, type: 'spring', stiffness: 220, damping: 24 }}
+                  className="font-display text-5xl leading-[1.08] font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl xl:text-7xl"
+                >
+                  Hi, I&apos;m elysianx.
+                  <br />
+                  I make{' '}
+                  <span className="relative inline-block text-[var(--accent-coral)]">
+                    cozy games &amp; notes
+                    <svg
+                      viewBox="0 0 320 18"
+                      fill="none"
+                      className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
+                    >
+                      <motion.path
+                        d="M4 12 C 80 3, 230 3, 316 11"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                        strokeLinecap="round"
+                        initial={{ pathLength: 0, opacity: 0 }}
+                        animate={{ pathLength: 1, opacity: 0.85 }}
+                        transition={{ delay: 0.45, duration: 0.8, ease: 'easeOut' }}
+                      />
+                    </svg>
+                  </span>
+                  .
+                </motion.h1>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.16, duration: 0.45 }}
+                  className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--text-secondary)] sm:text-xl"
+                >
+                  {PROFILE.bio}
+                </motion.p>
+
+                {/* Liquid Glass Hero CTAs */}
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.22, duration: 0.45 }}
+                  className="mt-8 flex flex-wrap items-center gap-3.5"
+                >
+                  <GlassButton
+                    asChild
+                    material="tinted"
+                    size="lg"
+                    icon={<ArrowUpRight className="h-4 w-4" />}
+                    className="bg-[#E85D4A] text-white"
                   >
-                    <motion.path
-                      d="M4 12 C 80 3, 230 3, 316 11"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                      strokeLinecap="round"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={{ pathLength: 1, opacity: 0.85 }}
-                      transition={{ delay: 0.45, duration: 0.8, ease: 'easeOut' }}
-                    />
-                  </svg>
-                </span>
-                .
-              </motion.h1>
+                    <a href={PROFILE.links.itch} target="_blank" rel="noopener">
+                      <span className="inline-flex items-center gap-2">
+                        <Gamepad2 className="h-4 w-4" />
+                        Play My Games (itch.io)
+                      </span>
+                    </a>
+                  </GlassButton>
 
-              <motion.p
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.16, duration: 0.45 }}
-                className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--text-secondary)] sm:text-xl"
-              >
-                {PROFILE.bio}
-              </motion.p>
+                  <GlassButton
+                    material="clear"
+                    size="lg"
+                    icon={<BookOpen className="h-4 w-4 text-[var(--accent-coral)]" />}
+                    iconPosition="start"
+                    onClick={() => handleNavigate('writing')}
+                  >
+                    Read My Articles
+                  </GlassButton>
 
-              {/* Liquid Glass Hero CTAs */}
+                  <GlassButton
+                    asChild
+                    material="clear"
+                    size="lg"
+                    icon={<Github className="h-4 w-4" />}
+                    iconPosition="start"
+                  >
+                    <a href={PROFILE.links.github} target="_blank" rel="noopener">
+                      GitHub
+                    </a>
+                  </GlassButton>
+                </motion.div>
+
+                {/* Playful Draggable Creator Desk Stickers */}
+                <DeskStickers />
+              </div>
+
+              {/* Right Column: Full-Bleed Pixel Cat Studio Card */}
               <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.22, duration: 0.45 }}
-                className="mt-8 flex flex-wrap items-center gap-3.5"
+                initial={{ opacity: 0, scale: 0.94, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ delay: 0.18, type: 'spring', stiffness: 200, damping: 24 }}
+                className="lg:col-span-5"
               >
-                <GlassButton
-                  asChild
-                  material="tinted"
-                  size="lg"
-                  icon={<ArrowUpRight className="h-4 w-4" />}
-                  className="bg-[#E85D4A] text-white"
+                <TiltCard
+                  glowColor="rgba(108, 92, 231, 0.22)"
+                  maxTilt={5}
+                  className="relative overflow-hidden rounded-[32px] border border-[var(--border-soft)] bg-gradient-to-br from-[#1C1633] via-[#261B47] to-[#1A1328] p-6 text-white shadow-2xl sm:p-8"
                 >
-                  <a href={PROFILE.links.itch} target="_blank" rel="noopener">
-                    <span className="inline-flex items-center gap-2">
-                      <Gamepad2 className="h-4 w-4" />
-                      Play My Games (itch.io)
-                    </span>
-                  </a>
-                </GlassButton>
+                  {/* Luminous blobs inside card */}
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[#E85D4A]/35 blur-3xl"
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-[#6C5CE7]/40 blur-3xl"
+                  />
 
-                <GlassButton
-                  material="clear"
-                  size="lg"
-                  icon={<BookOpen className="h-4 w-4 text-[var(--accent-coral)]" />}
-                  iconPosition="start"
-                  onClick={() => handleNavigate('writing')}
-                >
-                  Read My Articles
-                </GlassButton>
+                  <div className="relative z-10 flex flex-col items-center text-center">
+                    <motion.div
+                      whileHover={{ rotate: -4, scale: 1.05 }}
+                      transition={{ type: 'spring', stiffness: 320, damping: 16 }}
+                      className="relative"
+                    >
+                      <img
+                        src="./avatar.jpg"
+                        alt="elysianx coding cat"
+                        className="h-44 w-44 rounded-[28px] border-2 border-white/25 object-cover shadow-2xl sm:h-52 sm:w-52"
+                      />
+                      <span className="absolute -right-2 -bottom-2 rounded-full border border-white/20 bg-[#18142A]/90 px-3 py-1 font-mono-code text-xs font-semibold text-emerald-300 shadow-lg backdrop-blur-md">
+                        ● ONLINE · HK
+                      </span>
+                    </motion.div>
 
-                <GlassButton
-                  asChild
-                  material="clear"
-                  size="lg"
-                  icon={<Github className="h-4 w-4" />}
-                  iconPosition="start"
-                >
-                  <a href={PROFILE.links.github} target="_blank" rel="noopener">
-                    GitHub
-                  </a>
-                </GlassButton>
+                    <h2 className="font-display mt-6 text-2xl font-bold tracking-tight text-white">
+                      @Elysianx1f
+                    </h2>
+                    <p className="mt-1 text-sm text-white/70">
+                      CS Undergrad · Indie Games · Open Source
+                    </p>
+
+                    <div className="mt-6 grid w-full grid-cols-3 gap-2.5">
+                      <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
+                        <div className="font-display text-xl font-bold text-white">3</div>
+                        <div className="mt-0.5 text-[11px] text-white/60">Web Games</div>
+                      </div>
+                      <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
+                        <div className="font-display text-xl font-bold text-amber-300">6.1k+</div>
+                        <div className="mt-0.5 text-[11px] text-white/60">Top PR Repo</div>
+                      </div>
+                      <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
+                        <div className="font-display text-xl font-bold text-white">{allPosts.length}</div>
+                        <div className="mt-0.5 text-[11px] text-white/60">Articles</div>
+                      </div>
+                    </div>
+                  </div>
+                </TiltCard>
               </motion.div>
-
-              {/* Playful Draggable Creator Desk Stickers */}
-              <DeskStickers />
             </section>
 
             {/* 01 / FEATURED INDIE GAMES */}
@@ -392,7 +451,7 @@ export default function App() {
                 </div>
               </div>
 
-              <motion.div layout className="grid gap-5">
+              <motion.div layout className="grid gap-5 md:grid-cols-2">
                 <AnimatePresence mode="popLayout">
                   {filteredPosts.map((post, idx) => (
                     <motion.div
