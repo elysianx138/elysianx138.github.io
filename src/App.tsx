@@ -15,7 +15,7 @@ import { Navbar } from './components/Navbar'
 import { TiltCard } from './components/TiltCard'
 import { DeskStickers } from './components/DeskStickers'
 import { PostView } from './components/PostView'
-import { GlassButton, GlassTabs, GlassBadge } from './components/liquid-glass'
+import { GlassButton, GlassTabs, GlassBadge, GlassToaster, toast } from './components/liquid-glass'
 import { getAllPosts, getPostBySlug, BlogPost } from './lib/posts'
 import {
   PROFILE,
@@ -114,6 +114,8 @@ export default function App() {
 
   return (
     <div className="paper-grain relative min-h-screen overflow-x-clip">
+      {/* Apple Dynamic Island Style Liquid Ripple Toaster */}
+      <GlassToaster side="top" align="center" gather title="elysianx · Studio" />
       {/* Ambient Drifting Studio Glows */}
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <motion.div
@@ -137,7 +139,15 @@ export default function App() {
         activeSection={activeSection}
         onNavigate={handleNavigate}
         isDark={isDark}
-        onToggleTheme={() => setIsDark((d) => !d)}
+        onToggleTheme={() =>
+          setIsDark((d) => {
+            const next = !d
+            toast(next ? 'Midnight Studio' : 'Warm Paper Mode', {
+              description: next ? 'Dark theme enabled' : 'Light theme enabled',
+            })
+            return next
+          })
+        }
         isPostView={Boolean(activePost)}
       />
 

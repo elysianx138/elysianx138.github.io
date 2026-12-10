@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, Calendar, Clock, Gamepad2, ArrowUpRight, Heart } from 'lucide-react'
-import { GlassButton } from './liquid-glass'
+import { GlassButton, toast } from './liquid-glass'
 import { BlogPost } from '../lib/posts'
 import { PROFILE } from '../data/profile'
 
@@ -31,6 +31,9 @@ export const PostView: React.FC<PostViewProps> = ({ post, onBack }) => {
     const next = claps + 1
     setClaps(next)
     setBurstKey((k) => k + 1)
+    toast.success(`Spark #${next} Sent ✨`, {
+      description: 'Thanks for reading!',
+    })
     try {
       localStorage.setItem(`claps:${post.slug}`, String(next))
     } catch {

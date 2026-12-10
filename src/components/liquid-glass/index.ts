@@ -5,6 +5,15 @@ export { GlassButton, type GlassButtonProps, type GlassButtonSize } from './glas
 export { GlassTabs, type GlassTabsProps, type GlassTabOption } from './glass-tabs'
 export { GlassBadge, type GlassBadgeProps } from './glass-badge'
 export { GlassLens, type GlassLensProps } from './glass-lens'
+export { GlassToaster, GlassToast, toast, createToaster, type GlassToasterProps } from './glass-toast'
+export {
+  GlassPopover,
+  GlassPopoverTrigger,
+  GlassPopoverContent,
+  GlassPopoverTitle,
+  GlassPopoverDescription,
+  GlassPopoverClose,
+} from './glass-popover'
 export {
   GlassLayer,
   GlassStyles,

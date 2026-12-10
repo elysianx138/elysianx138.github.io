@@ -1,7 +1,17 @@
 import React, { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Moon, Sun, ArrowUpRight } from 'lucide-react'
-import { GlassTabs, GlassButton } from './liquid-glass'
+import {
+  GlassTabs,
+  GlassButton,
+  GlassPopover,
+  GlassPopoverTrigger,
+  GlassPopoverContent,
+  GlassPopoverTitle,
+  GlassPopoverDescription,
+  GlassPopoverClose,
+  toast,
+} from './liquid-glass'
 import { PROFILE } from '../data/profile'
 
 interface NavbarProps {
@@ -55,29 +65,67 @@ export const Navbar: React.FC<NavbarProps> = ({
       className="fixed top-4 right-0 left-0 z-50 flex justify-center px-4"
     >
       <nav className="flex w-full max-w-4xl items-center justify-between gap-2 rounded-full border border-[var(--border-soft)] bg-[var(--bg-card)]/80 px-3 py-2 shadow-[var(--shadow-card)] backdrop-blur-xl">
-        {/* Brand */}
-        <button
-          type="button"
-          onClick={() => onNavigate('home')}
-          className="group flex items-center gap-2.5 rounded-full px-2 py-1 text-left transition-opacity hover:opacity-85"
-        >
-          <motion.img
-            src="./avatar.jpg"
-            alt="elysianx avatar"
-            whileHover={{ rotate: 10, scale: 1.12 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-            className="h-8 w-8 rounded-full border border-[var(--border-soft)] object-cover shadow-sm"
-          />
-          <span className="font-display text-base font-bold tracking-tight text-[var(--text-primary)]">
-            elysianx
-          </span>
-          {hkTime && (
-            <span className="hidden items-center gap-1.5 rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 font-mono-code text-[11px] text-[var(--text-muted)] md:inline-flex">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--accent-sage)]" />
-              HK {hkTime}
+        {/* Brand + Morphing Dynamic Island Status Pill */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onNavigate('home')}
+            className="group flex items-center gap-2.5 rounded-full px-2 py-1 text-left transition-opacity hover:opacity-85"
+          >
+            <motion.img
+              src="./avatar.jpg"
+              alt="elysianx avatar"
+              whileHover={{ rotate: 10, scale: 1.12 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+              className="h-8 w-8 rounded-full border border-[var(--border-soft)] object-cover shadow-sm"
+            />
+            <span className="font-display text-base font-bold tracking-tight text-[var(--text-primary)]">
+              elysianx
             </span>
+          </button>
+
+          {hkTime && (
+            <div className="hidden md:block">
+              <GlassPopover from="top">
+                <GlassPopoverTrigger className="h-7 gap-1.5 px-2.5 font-mono-code text-[11px]">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--accent-sage)]" />
+                  HK {hkTime}
+                </GlassPopoverTrigger>
+                <GlassPopoverContent over="edge" side="bottom" className="w-64 p-4">
+                  <GlassPopoverTitle className="text-sm font-semibold">
+                    elysianx · Hong Kong 🇭🇰
+                  </GlassPopoverTitle>
+                  <GlassPopoverDescription className="mt-1 text-xs opacity-75">
+                    {PROFILE.status}
+                  </GlassPopoverDescription>
+                  <div className="mt-3 flex flex-col gap-2">
+                    <GlassPopoverClose
+                      variant="solid"
+                      onClick={() => {
+                        navigator.clipboard?.writeText('elysianx138@gmail.com').catch(() => {})
+                        toast.success('Email Copied', {
+                          description: 'elysianx138@gmail.com',
+                        })
+                      }}
+                    >
+                      Copy Email Address
+                    </GlassPopoverClose>
+                    <GlassPopoverClose
+                      variant="quiet"
+                      onClick={() =>
+                        toast('Always learning, always shipping ✨', {
+                          description: 'Built with React 19 & WebGL2 Liquid Glass',
+                        })
+                      }
+                    >
+                      Say Hi (Ripple Wave)
+                    </GlassPopoverClose>
+                  </div>
+                </GlassPopoverContent>
+              </GlassPopover>
+            </div>
           )}
-        </button>
+        </div>
 
         {/* Liquid Glass Travelling Lens Nav */}
         <div className="flex items-center gap-2">
