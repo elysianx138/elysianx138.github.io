@@ -439,7 +439,7 @@ export default function App() {
                 </div>
 
                 {/* Liquid Glass Tag Filter */}
-                <div className="max-w-full overflow-x-auto pb-1">
+                <div className="max-w-full overflow-x-auto overflow-y-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                   <GlassTabs
                     aria-label="Filter articles by tag"
                     size="sm"
