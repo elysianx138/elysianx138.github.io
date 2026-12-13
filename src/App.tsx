@@ -537,25 +537,48 @@ export default function App() {
                   </div>
                   <div className="divide-y divide-[var(--border-soft)]">
                     {GITHUB_EXPERIMENTS.map((proj) => (
-                      <motion.a
+                      <motion.div
                         key={proj.name}
-                        href={proj.url}
-                        target="_blank"
-                        rel="noopener"
                         whileHover={{ x: 4 }}
                         className="group flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                       >
                         <div className="flex items-start gap-3">
                           <span className="text-lg">{proj.emoji}</span>
                           <div>
-                            <div className="font-mono-code text-sm font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-coral)]">
-                              {proj.name}
+                            <div className="flex flex-wrap items-center gap-2">
+                              <a
+                                href={proj.url}
+                                target="_blank"
+                                rel="noopener"
+                                className="font-mono-code text-sm font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-coral)]"
+                              >
+                                {proj.name}
+                              </a>
+                              {proj.demoUrl && (
+                                <a
+                                  href={proj.demoUrl}
+                                  target="_blank"
+                                  rel="noopener"
+                                  className="inline-flex items-center gap-0.5 rounded-full bg-[#6C5CE7]/15 px-2 py-0.5 text-[10px] font-bold text-[#5A4AD1] transition-colors hover:bg-[#6C5CE7] hover:text-white dark:text-[#B2A7FA]"
+                                >
+                                  Live Demo
+                                  <ArrowUpRight className="h-3 w-3" />
+                                </a>
+                              )}
                             </div>
                             <div className="text-xs text-[var(--text-secondary)]">{proj.desc}</div>
                           </div>
                         </div>
-                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--text-primary)]" />
-                      </motion.a>
+                        <a
+                          href={proj.url}
+                          target="_blank"
+                          rel="noopener"
+                          aria-label={`Open ${proj.name} on GitHub`}
+                          className="shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--text-primary)]"
+                        >
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      </motion.div>
                     ))}
                   </div>
                 </div>
@@ -657,6 +680,14 @@ export default function App() {
                     className="rounded-full bg-[var(--bg-subtle)] px-3 py-1.5 transition-colors hover:text-[var(--text-primary)]"
                   >
                     GitHub
+                  </a>
+                  <a
+                    href={PROFILE.links.vetra}
+                    target="_blank"
+                    rel="noopener"
+                    className="rounded-full bg-[#6C5CE7]/12 px-3 py-1.5 font-semibold text-[#5A4AD1] transition-colors hover:bg-[#6C5CE7] hover:text-white dark:text-[#B2A7FA]"
+                  >
+                    Vetra UI
                   </a>
                   <a
                     href={PROFILE.links.eido}

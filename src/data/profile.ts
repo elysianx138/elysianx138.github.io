@@ -6,6 +6,7 @@ export const PROFILE = {
   status: 'Making cozy browser games & writing notes in HK',
   bio: 'CS undergrad based in Hong Kong. I make small, colorful browser games on itch.io, write essays about engineering and life, and tinker with C++, Linux, and occasional web experiments.',
   links: {
+    vetra: 'https://vetra-ui.pages.dev/',
     eido: 'https://eidooc.com',
     github: 'https://github.com/elysianx138',
     twitter: 'https://x.com/Elysianx1f',
@@ -72,12 +73,21 @@ export const OPEN_SOURCE_PRS = [
   },
 ]
 
-export const GITHUB_EXPERIMENTS = [
+export interface GithubExperiment {
+  name: string
+  emoji: string
+  desc: string
+  url: string
+  demoUrl?: string
+}
+
+export const GITHUB_EXPERIMENTS: GithubExperiment[] = [
   {
     name: 'Vetra-UI (Vue 3 Liquid Glass)',
     emoji: '🫧',
-    desc: 'Native Vue 3 liquid-glass component library with WebGL2 refraction & spring motion — live at vetra-ui.pages.dev.',
+    desc: 'Native Vue 3 liquid-glass component library with WebGL2 refraction & spring motion.',
     url: 'https://github.com/elysianx138/Vetra-UI',
+    demoUrl: 'https://vetra-ui.pages.dev/',
   },
   {
     name: 'awesome-extracting-asset-skill',
