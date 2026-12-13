@@ -1,16 +1,18 @@
 import React, { useState } from 'react'
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
-import { ArrowLeft, Calendar, Clock, Gamepad2, ArrowUpRight, Heart } from 'lucide-react'
+import { ArrowLeft, Calendar, Clock, Sparkles, ArrowUpRight, Heart } from 'lucide-react'
 import { GlassButton, toast } from './liquid-glass'
 import { BlogPost } from '../lib/posts'
-import { PROFILE } from '../data/profile'
+import { Lang } from '../data/profile'
 
 interface PostViewProps {
   post: BlogPost
+  lang: Lang
   onBack: () => void
+  onOpenStore: () => void
 }
 
-export const PostView: React.FC<PostViewProps> = ({ post, onBack }) => {
+export const PostView: React.FC<PostViewProps> = ({ post, lang, onBack, onOpenStore }) => {
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 200,
@@ -31,9 +33,12 @@ export const PostView: React.FC<PostViewProps> = ({ post, onBack }) => {
     const next = claps + 1
     setClaps(next)
     setBurstKey((k) => k + 1)
-    toast.success(`Spark #${next} Sent ✨`, {
-      description: 'Thanks for reading!',
-    })
+    toast.success(
+      lang === 'zh' ? `已送出第 ${next} 颗火花 ✨` : `Spark #${next} Sent ✨`,
+      {
+        description: lang === 'zh' ? '感谢阅读！' : 'Thanks for reading!',
+      }
+    )
     try {
       localStorage.setItem(`claps:${post.slug}`, String(next))
     } catch {
@@ -43,11 +48,11 @@ export const PostView: React.FC<PostViewProps> = ({ post, onBack }) => {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -16 }}
+      exit={{ opacity: 0, y: -14 }}
       transition={{ type: 'spring', stiffness: 240, damping: 26 }}
-      className="relative mx-auto max-w-3xl px-5 pt-28 pb-24"
+      className="relative mx-auto max-w-3xl px-5 pt-24 pb-20"
     >
       {/* Reading Progress Bar */}
       <motion.div
@@ -64,7 +69,7 @@ export const PostView: React.FC<PostViewProps> = ({ post, onBack }) => {
           iconPosition="start"
           onClick={onBack}
         >
-          Back to Studio
+          {lang === 'zh' ? '返回内容归档' : 'Back to Archive'}
         </GlassButton>
       </div>
 
@@ -116,7 +121,7 @@ export const PostView: React.FC<PostViewProps> = ({ post, onBack }) => {
         dangerouslySetInnerHTML={{ __html: post.contentHtml }}
       />
 
-      {/* Interactive Applause & Eido Footer Card */}
+      {/* Interactive Applause & Resources CTA Card */}
       <div className="mt-16 flex flex-col items-center justify-between gap-6 rounded-3xl border border-[var(--border-soft)] bg-[var(--bg-card)] p-6 shadow-[var(--shadow-card)] sm:flex-row">
         <div className="flex items-center gap-4">
           <div className="relative">
@@ -146,24 +151,29 @@ export const PostView: React.FC<PostViewProps> = ({ post, onBack }) => {
           </div>
           <div>
             <div className="font-display text-lg font-bold text-[var(--text-primary)]">
-              Enjoyed this note?
+              {lang === 'zh' ? '觉得这篇有收获？' : 'Enjoyed this piece?'}
             </div>
             <div className="text-sm text-[var(--text-muted)]">
-              {claps > 0 ? `You sent ${claps} warm sparks!` : 'Tap the heart to leave a spark.'}
+              {claps > 0
+                ? lang === 'zh'
+                  ? `已送出 ${claps} 颗小火花！`
+                  : `You sent ${claps} warm sparks!`
+                : lang === 'zh'
+                  ? '点一下小红心留个印记。'
+                  : 'Tap the heart to leave a spark.'}
             </div>
           </div>
         </div>
 
-        <a
-          href={PROFILE.links.itch}
-          target="_blank"
-          rel="noopener"
-          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E85D4A] to-[#F27260] px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-transform hover:scale-105"
+        <button
+          type="button"
+          onClick={onOpenStore}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#6C5CE7] to-[#E85D4A] px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-transform hover:scale-105"
         >
-          <Gamepad2 className="h-4 w-4" />
-          Play My Games on itch.io
+          <Sparkles className="h-4 w-4" />
+          {lang === 'zh' ? '逛逛免费资源与模板' : 'Explore Free Resources'}
           <ArrowUpRight className="h-4 w-4" />
-        </a>
+        </button>
       </div>
     </motion.article>
   )
