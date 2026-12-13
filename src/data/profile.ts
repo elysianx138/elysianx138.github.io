@@ -74,6 +74,12 @@ export const OPEN_SOURCE_PRS = [
 
 export const GITHUB_EXPERIMENTS = [
   {
+    name: 'Vetra-UI (Vue 3 Liquid Glass)',
+    emoji: '🫧',
+    desc: 'Native Vue 3 liquid-glass component library with WebGL2 refraction & spring motion — live at vetra-ui.pages.dev.',
+    url: 'https://github.com/elysianx138/Vetra-UI',
+  },
+  {
     name: 'awesome-extracting-asset-skill',
     emoji: '🧩',
     desc: 'Open-source Agent Skill: Universal Base + Style Pack + Zero-PNG live showroom.',
@@ -105,7 +111,9 @@ export const TECH_STACK = [
   'Python',
   'FastAPI',
   'TypeScript',
+  'Vue 3',
   'React',
+  'WebGL2',
   'LangChain',
   'MCP',
   'Redis',
