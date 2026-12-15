@@ -160,6 +160,28 @@ export const STORE_ITEMS: StoreItem[] = [
     },
   },
   {
+    id: 'c7s',
+    category: 'free',
+    title: {
+      en: 'c7s — Creator Analytics + MCP',
+      zh: 'c7s — 公众号/X 本地数据看板 + MCP',
+    },
+    desc: {
+      en: 'Local-first Chrome/Edge Manifest V3 extension & zero-dependency MCP server for WeChat Official Account and X (Twitter) analytics.',
+      zh: '纯本地运行的微信公众号 + X (Twitter) 创作者数据看板浏览器扩展与零依赖本地 MCP Server，支持 AI 助手直接分析跨平台表现。',
+    },
+    badge: { en: 'Extension + MCP', zh: '扩展 + MCP' },
+    priceLabel: { en: 'FREE', zh: '免费开源' },
+    highlights: {
+      en: ['100% local-first (no backend server)', '7 MCP Tools · 4 Resources · 3 Prompts', 'Syncs WeChat & X cross-day growth'],
+      zh: ['100% 纯本地存储，无需启动后端', '内置 7 个 MCP Tools / 4 Resources / 3 Prompts', '自动同步公众号与 X 历史表现及跨日增量'],
+    },
+    primaryCta: {
+      label: { en: 'Get on GitHub', zh: 'GitHub 获取' },
+      url: 'https://github.com/elysianx138/c7s',
+    },
+  },
+  {
     id: 'extracting-asset-skill',
     category: 'free',
     title: {
@@ -278,6 +300,14 @@ export const GITHUB_EXPERIMENTS: GithubExperiment[] = [
     },
     url: 'https://github.com/elysianx138/Vetra-UI',
     demoUrl: 'https://vetra-ui.pages.dev/',
+  },
+  {
+    name: 'c7s (Creator Analytics + MCP)',
+    desc: {
+      en: 'Local-first WeChat & X creator analytics extension + zero-dependency stdio MCP server.',
+      zh: '公众号 + X 纯本地数据看板浏览器扩展 + 零依赖本地 MCP Server。',
+    },
+    url: 'https://github.com/elysianx138/c7s',
   },
   {
     name: 'awesome-extracting-asset-skill',
