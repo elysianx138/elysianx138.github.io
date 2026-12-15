@@ -1,7 +1,7 @@
 ---
 title: Why I Built Eido: A Private, Subscription-Free Studio for OC Creators
 date: 2026-12-05
-summary: Most AI art tools are noisy public feeds that bleed character colors together and lock you into monthly subscriptions. Here is how I designed Eido (eidooc.com) around privacy, multi-OC consistency, and permanent Lumina credits.
+summary: Most AI art tools are noisy public feeds that bleed character colors together and lock you into monthly subscriptions. Here is how I designed Eido around privacy, multi-OC consistency, and permanent Lumina credits.
 tags: Indie Dev, Eido, AI Workflows
 emoji: 🎨
 accent: eido
@@ -17,7 +17,7 @@ Yet almost every mainstream AI art platform fails OC creators in three predictab
 
 ## Designing Eido Around Creators, Not Algorithms
 
-That frustration is why I built **[Eido (eidooc.com)](https://eidooc.com)** — a strictly SFW, 100% private studio designed specifically for OC creators and romance writers.
+That frustration is why I built **[Eido](https://eido-studio.pages.dev)** — a strictly SFW, 100% private studio designed specifically for OC creators and romance writers.
 
 Instead of shipping another generic prompt box, I focused on four concrete workflows:
 
@@ -30,4 +30,4 @@ Instead of shipping another generic prompt box, I focused on four concrete workf
 
 ## What's Next
 
-I'm continuing to refine the multi-character pipeline and experimenting with creator-requested merch exports. If you write stories or build worlds of your own, come try **[Eido](https://eidooc.com)** and tell me what breaks!
+I'm continuing to refine the multi-character pipeline and experimenting with creator-requested merch exports. If you write stories or build worlds of your own, come try **[Eido](https://eido-studio.pages.dev)** and tell me what breaks!

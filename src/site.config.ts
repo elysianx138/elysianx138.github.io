@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://elysianx138.github.io'
+export const SITE_URL = 'https://eidooc.com'
 export const SITE_NAME = 'elysianx'
 export const SITE_AUTHOR = 'elysianx'
 export const SITE_TITLE = 'elysianx — 独立开发、技术笔记与商业写作'

@@ -599,7 +599,7 @@ export default function App() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 font-medium text-[var(--accent-coral)] hover:underline"
                       >
-                        GitHub <ArrowUpRight className="h-3 w-3" />
+                        {item.name === 'Eido' ? 'Demo' : 'GitHub'} <ArrowUpRight className="h-3 w-3" />
                       </a>
                       {item.demoUrl && (
                         <a

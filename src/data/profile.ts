@@ -27,7 +27,7 @@ export const PROFILE = {
   links: {
     vetra: 'https://vetra-ui.pages.dev/',
     vetraRepo: 'https://github.com/elysianx138/Vetra-UI',
-    eido: 'https://eidooc.com',
+    eido: 'https://eido-studio.pages.dev',
     github: 'https://github.com/elysianx138',
     twitter: 'https://x.com/Elysianx1f',
     devto: 'https://dev.to/elysianx138/',
@@ -200,7 +200,7 @@ export const STORE_ITEMS: StoreItem[] = [
     },
     primaryCta: {
       label: { en: 'Open Eido', zh: '打开 Eido' },
-      url: 'https://eidooc.com',
+      url: 'https://eido-studio.pages.dev',
     },
   },
 ]
@@ -304,12 +304,12 @@ export const GITHUB_EXPERIMENTS: GithubExperiment[] = [
     url: 'https://github.com/elysianx138',
   },
   {
-    name: 'Eido (eidooc.com)',
+    name: 'Eido',
     desc: {
       en: 'Private AI art & OC storytelling side project.',
       zh: '私密 AI 角色绘画与故事创作项目。',
     },
-    url: 'https://eidooc.com',
+    url: 'https://eido-studio.pages.dev',
   },
 ]
 
