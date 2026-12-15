@@ -26,7 +26,7 @@ export const PostView: React.FC<PostViewProps> = ({
   lang,
   onNavigatePath,
 }) => {
-  const isWechatEssay = post.tags.includes('公众号') || post.tags.includes('历史商业')
+  const isWechatEssay = post.tags.includes('历史与商业')
 
   return (
     <article className="mx-auto max-w-3xl px-5 py-10">

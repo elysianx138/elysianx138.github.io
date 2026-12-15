@@ -93,6 +93,8 @@ async function loadPosts(config) {
       slug,
       title: meta.title || slug,
       date: meta.date || '2026-01-01',
+      updated: meta.updated || meta.date || '2026-01-01',
+      doocs: meta.doocs,
       summary: meta.summary || '',
       tags,
       readingTime: estimateReadingTime(normalizedBody),
@@ -295,7 +297,7 @@ async function run() {
         headline: post.title,
         description: post.summary || config.SITE_DESCRIPTION,
         datePublished: post.date,
-        dateModified: post.date,
+        dateModified: post.updated,
         image: [post.ogImage],
         author: personEntity,
         publisher: personEntity,
@@ -308,6 +310,15 @@ async function run() {
       bodyHtml: postBody,
     })
     await writeFile(resolve(postDir, 'index.html'), postHtml, 'utf8')
+    // Keep links from the original doocs distribution after merging into a named post.
+    if (/^[a-f0-9]{16}$/.test(post.doocs) && post.slug !== 'blog-' + post.doocs) {
+      const alias = 'blog-' + post.doocs
+      if (posts.some(p => p.slug === alias)) throw new Error('Duplicate article: ' + alias)
+      const dir = resolve(distDir, 'posts', alias)
+      await mkdir(dir, { recursive: true })
+      const url = escapeHtml(postUrl)
+      await writeFile(resolve(dir, 'index.html'), `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${escapeHtml(post.title)}</title><link rel="canonical" href="${url}"><meta http-equiv="refresh" content="0;url=${url}"></head><body><a href="${url}">阅读原文</a></body></html>`)
+    }
   }
 
   // 6. robots.txt
@@ -318,7 +329,7 @@ async function run() {
   )
 
   // 7. sitemap.xml
-  const latestDate = posts[0]?.date || new Date().toISOString().slice(0, 10)
+  const latestDate = posts.map(p => p.updated).sort().at(-1) || new Date().toISOString().slice(0, 10)
   const urls = [
     { loc: `${config.SITE_URL}/`, lastmod: latestDate, priority: '1.0' },
     { loc: `${config.SITE_URL}/writing/`, lastmod: latestDate, priority: '0.9' },
@@ -326,7 +337,7 @@ async function run() {
     { loc: `${config.SITE_URL}/products/`, lastmod: latestDate, priority: '0.8' },
     ...posts.map((p) => ({
       loc: `${config.SITE_URL}/posts/${encodeURIComponent(p.slug)}/`,
-      lastmod: p.date,
+      lastmod: p.updated,
       priority: '0.8',
     })),
   ]

@@ -50,7 +50,7 @@ function matchesCategory(post: BlogPost, cat: WritingCategory): boolean {
   if (cat === 'all') return true
   const tagSet = post.tags.map((t) => t.toLowerCase())
   if (cat === 'wechat') {
-    return post.tags.includes('公众号') || post.tags.includes('历史商业')
+    return post.tags.includes('历史与商业')
   }
   if (cat === 'games-ai') {
     return tagSet.some(
@@ -62,7 +62,7 @@ function matchesCategory(post: BlogPost, cat: WritingCategory): boolean {
         t.includes('open source')
     )
   }
-  return !post.tags.includes('公众号') && !matchesCategory(post, 'games-ai')
+  return !matchesCategory(post, 'wechat') && !matchesCategory(post, 'games-ai')
 }
 
 function handleSpaLinkClick(
