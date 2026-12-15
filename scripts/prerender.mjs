@@ -36,10 +36,10 @@ async function readSiteConfig() {
     SITE_URL: readConst('SITE_URL', 'https://elysianx138.github.io').replace(/\/+$/, ''),
     SITE_NAME: readConst('SITE_NAME', 'elysianx'),
     SITE_AUTHOR: readConst('SITE_AUTHOR', 'elysianx'),
-    SITE_TITLE: readConst('SITE_TITLE', 'elysianx — 独立开发、技术笔记与商业写作'),
+    SITE_TITLE: readConst('SITE_TITLE', 'ElysianX 的个人博客｜独立开发、技术笔记与商业史'),
     SITE_DESCRIPTION: readConst(
       'SITE_DESCRIPTION',
-      'elysianx 的个人网站：计算机科学与系统工程实践、开源工具与独立游戏开发、商业史与认知专栏，以及可直接获取的开发资源。'
+      '我是 ElysianX，在这里分享 C++ 和系统编程笔记、开源项目与独立游戏开发经验，也在「奥德修斯的长夜」专栏写商业史和人的决策。'
     ),
     DEFAULT_OG_IMAGE: readConst('DEFAULT_OG_IMAGE', '/avatar.jpg'),
   }
@@ -104,7 +104,7 @@ async function loadPosts(config) {
 }
 
 function renderShellHeader() {
-  return `<header class="border-b border-[var(--border-soft)]"><nav aria-label="Primary navigation" class="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 py-3.5"><a href="/" class="font-display text-base font-bold">elysianx</a><div class="flex gap-4 text-sm"><a href="/">首页</a><a href="/writing/">文章</a><a href="/projects/">项目与简历</a><a href="/products/">资源与商店</a></div></nav></header>`
+  return `<header class="border-b border-[var(--border-soft)]"><nav aria-label="Primary navigation" class="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 py-3.5"><a href="/" class="font-display text-base font-bold">ElysianX</a><div class="flex gap-4 text-sm"><a href="/">首页</a><a href="/writing/">文章</a><a href="/projects/">项目与简历</a><a href="/products/">资源与商店</a></div></nav></header>`
 }
 
 function renderShellFooter(config) {

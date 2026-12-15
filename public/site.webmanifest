@@ -1,0 +1,10 @@
+{
+  "name": "ElysianX 的个人博客",
+  "short_name": "ElysianX",
+  "start_url": "/",
+  "display": "browser",
+  "icons": [
+    { "src": "/icon-192x192.png?v=elysianx", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512x512.png?v=elysianx", "sizes": "512x512", "type": "image/png" }
+  ]
+}

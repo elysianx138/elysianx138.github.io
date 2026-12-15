@@ -158,17 +158,17 @@ export default function App() {
     let canonicalPath = '/'
 
     if (activePost) {
-      title = `${activePost.title} — elysianx`
+      title = `${activePost.title} — ElysianX`
       description = activePost.summary || SITE_DESCRIPTION
       canonicalPath = `/posts/${encodeURIComponent(activePost.slug)}/`
     } else if (route.tab === 'writing') {
-      title = lang === 'zh' ? '文章归档 — elysianx' : 'Writing — elysianx'
+      title = lang === 'zh' ? '文章归档 — ElysianX' : 'Writing — ElysianX'
       canonicalPath = '/writing/'
     } else if (route.tab === 'projects') {
-      title = lang === 'zh' ? '项目与简历 — elysianx' : 'Projects & Resume — elysianx'
+      title = lang === 'zh' ? '项目与简历 — ElysianX' : 'Projects & Resume — ElysianX'
       canonicalPath = '/projects/'
     } else if (route.tab === 'products') {
-      title = lang === 'zh' ? '资源与商店 — elysianx' : 'Products — elysianx'
+      title = lang === 'zh' ? '资源与商店 — ElysianX' : 'Products — ElysianX'
       canonicalPath = '/products/'
     }
 
