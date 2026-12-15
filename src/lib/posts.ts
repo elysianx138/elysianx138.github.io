@@ -39,6 +39,10 @@ function parseFrontmatter(raw: string): { meta: Record<string, string>; body: st
   return { meta, body }
 }
 
+function normalizeAssetPaths(body: string): string {
+  return body.replace(/\]\(\.\/images\//g, '](/images/')
+}
+
 function estimateReadingTime(text: string): string {
   const words = text.trim().split(/\s+/).length
   const cjk = (text.match(/[\u4e00-\u9fa5]/g) || []).length
@@ -50,6 +54,7 @@ export function getAllPosts(): BlogPost[] {
   const posts: BlogPost[] = Object.entries(markdownFiles).map(([path, raw]) => {
     const slug = path.split('/').pop()?.replace(/\.md$/, '') || 'post'
     const { meta, body } = parseFrontmatter(raw)
+    const normalizedBody = normalizeAssetPaths(body)
     const tags = (meta.tags || '')
       .split(',')
       .map((t) => t.trim())
@@ -67,9 +72,9 @@ export function getAllPosts(): BlogPost[] {
       tags,
       coverEmoji: meta.emoji || '✍️',
       accent,
-      readingTime: estimateReadingTime(body),
-      contentHtml: marked.parse(body, { async: false }) as string,
-      rawContent: body,
+      readingTime: estimateReadingTime(normalizedBody),
+      contentHtml: marked.parse(normalizedBody, { async: false }) as string,
+      rawContent: normalizedBody,
     }
   })
 
@@ -78,4 +83,17 @@ export function getAllPosts(): BlogPost[] {
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
   return getAllPosts().find((p) => p.slug === slug)
+}
+
+export function getRelatedPosts(current: BlogPost, allPosts: BlogPost[], limit = 3): BlogPost[] {
+  const currentTags = new Set(current.tags.map((t) => t.toLowerCase()))
+  return allPosts
+    .filter((p) => p.slug !== current.slug)
+    .map((p) => {
+      const overlap = p.tags.filter((t) => currentTags.has(t.toLowerCase())).length
+      return { post: p, overlap }
+    })
+    .sort((a, b) => (b.overlap !== a.overlap ? b.overlap - a.overlap : a.post.date < b.post.date ? 1 : -1))
+    .slice(0, limit)
+    .map((entry) => entry.post)
 }

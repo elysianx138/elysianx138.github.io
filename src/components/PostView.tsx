@@ -1,180 +1,165 @@
-import React, { useState } from 'react'
-import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
-import { ArrowLeft, Calendar, Clock, Sparkles, ArrowUpRight, Heart } from 'lucide-react'
-import { GlassButton, toast } from './liquid-glass'
+import React from 'react'
+import { ArrowLeft, ArrowUpRight, Calendar, Clock } from 'lucide-react'
 import { BlogPost } from '../lib/posts'
-import { Lang } from '../data/profile'
+import { Lang, PROFILE } from '../data/profile'
 
 interface PostViewProps {
   post: BlogPost
+  relatedPosts: BlogPost[]
   lang: Lang
-  onBack: () => void
-  onOpenStore: () => void
+  onNavigatePath: (path: string) => void
 }
 
-export const PostView: React.FC<PostViewProps> = ({ post, lang, onBack, onOpenStore }) => {
-  const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 200,
-    damping: 30,
-    restDelta: 0.001,
-  })
+function handleSpaLinkClick(
+  e: React.MouseEvent<HTMLAnchorElement>,
+  href: string,
+  onNavigatePath: (path: string) => void
+) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+  e.preventDefault()
+  onNavigatePath(href)
+}
 
-  const [claps, setClaps] = useState(() => {
-    try {
-      return Number(localStorage.getItem(`claps:${post.slug}`) || 0)
-    } catch {
-      return 0
-    }
-  })
-  const [burstKey, setBurstKey] = useState(0)
-
-  const handleClap = () => {
-    const next = claps + 1
-    setClaps(next)
-    setBurstKey((k) => k + 1)
-    toast.success(
-      lang === 'zh' ? `已送出第 ${next} 颗火花 ✨` : `Spark #${next} Sent ✨`,
-      {
-        description: lang === 'zh' ? '感谢阅读！' : 'Thanks for reading!',
-      }
-    )
-    try {
-      localStorage.setItem(`claps:${post.slug}`, String(next))
-    } catch {
-      // ignore storage errors
-    }
-  }
+export const PostView: React.FC<PostViewProps> = ({
+  post,
+  relatedPosts,
+  lang,
+  onNavigatePath,
+}) => {
+  const isWechatEssay = post.tags.includes('公众号') || post.tags.includes('历史商业')
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -14 }}
-      transition={{ type: 'spring', stiffness: 240, damping: 26 }}
-      className="relative mx-auto max-w-3xl px-5 pt-24 pb-20"
-    >
-      {/* Reading Progress Bar */}
-      <motion.div
-        style={{ scaleX }}
-        className="fixed top-0 right-0 left-0 z-[60] h-1 origin-left bg-gradient-to-r from-[#E85D4A] via-[#6C5CE7] to-[#3D9970]"
-      />
-
-      {/* Back Button */}
+    <article className="mx-auto max-w-3xl px-5 py-10">
       <div className="mb-8">
-        <GlassButton
-          material="clear"
-          size="sm"
-          icon={<ArrowLeft className="h-4 w-4" />}
-          iconPosition="start"
-          onClick={onBack}
+        <a
+          href="/writing/"
+          onClick={(e) => handleSpaLinkClick(e, '/writing/', onNavigatePath)}
+          className="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
         >
-          {lang === 'zh' ? '返回内容归档' : 'Back to Archive'}
-        </GlassButton>
+          <ArrowLeft className="h-4 w-4" />
+          {lang === 'zh' ? '返回全部文章' : 'Back to Writing'}
+        </a>
       </div>
 
-      {/* Header */}
-      <header className="mb-10">
-        <div className="mb-4 flex flex-wrap items-center gap-2">
-          <span className="text-3xl">{post.coverEmoji}</span>
+      <header className="mb-9 border-b border-[var(--border-soft)] pb-7">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
           {post.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full bg-[var(--bg-subtle)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)]"
+              className="rounded border border-[var(--border-soft)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono-code text-xs text-[var(--text-secondary)]"
             >
-              #{tag}
+              {tag}
             </span>
           ))}
         </div>
 
-        <h1 className="font-display text-3xl leading-tight font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+        <h1 className="font-display text-3xl leading-snug font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
           {post.title}
         </h1>
 
-        <p className="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">
-          {post.summary}
-        </p>
+        {post.summary && (
+          <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
+            {post.summary}
+          </p>
+        )}
 
-        <div className="mt-6 flex items-center gap-5 border-y border-[var(--border-soft)] py-3.5 text-sm text-[var(--text-muted)]">
+        <div className="mt-5 flex flex-wrap items-center gap-4 font-mono-code text-xs text-[var(--text-muted)]">
           <span className="inline-flex items-center gap-1.5">
-            <Calendar className="h-4 w-4" />
+            <Calendar className="h-3.5 w-3.5" />
             {post.date}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-4 w-4" />
+            <Clock className="h-3.5 w-3.5" />
             {post.readingTime}
           </span>
-          <span className="ml-auto inline-flex items-center gap-2 font-mono-code text-xs">
+          <span className="ml-auto inline-flex items-center gap-2">
             <img
-              src="./avatar.jpg"
+              src="/avatar.jpg"
               alt="elysianx"
-              className="h-5 w-5 rounded-full border border-[var(--border-soft)] object-cover"
+              className="h-4 w-4 rounded-full border border-[var(--border-soft)] object-cover"
             />
-            by @elysianx
+            @elysianx
           </span>
         </div>
       </header>
 
-      {/* Markdown Body */}
       <div
         className="prose-creator"
         dangerouslySetInnerHTML={{ __html: post.contentHtml }}
       />
 
-      {/* Interactive Applause & Resources CTA Card */}
-      <div className="mt-16 flex flex-col items-center justify-between gap-6 rounded-3xl border border-[var(--border-soft)] bg-[var(--bg-card)] p-6 shadow-[var(--shadow-card)] sm:flex-row">
-        <div className="flex items-center gap-4">
-          <div className="relative">
-            <motion.button
-              type="button"
-              onClick={handleClap}
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.88 }}
-              className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E85D4A]/12 text-[#E85D4A] transition-colors hover:bg-[#E85D4A] hover:text-white"
-            >
-              <Heart className={`h-6 w-6 ${claps > 0 ? 'fill-current' : ''}`} />
-            </motion.button>
-            <AnimatePresence>
-              {burstKey > 0 && (
-                <motion.span
-                  key={burstKey}
-                  initial={{ opacity: 1, y: 0, scale: 0.7 }}
-                  animate={{ opacity: 0, y: -36, scale: 1.25 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.65 }}
-                  className="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 font-mono-code text-sm font-bold text-[#E85D4A]"
-                >
-                  +1 ✨
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </div>
+      {/* Contextual CTA */}
+      <aside className="mt-14 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-card)] p-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <div className="font-display text-lg font-bold text-[var(--text-primary)]">
-              {lang === 'zh' ? '觉得这篇有收获？' : 'Enjoyed this piece?'}
-            </div>
-            <div className="text-sm text-[var(--text-muted)]">
-              {claps > 0
+            <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
+              {isWechatEssay
                 ? lang === 'zh'
-                  ? `已送出 ${claps} 颗小火花！`
-                  : `You sent ${claps} warm sparks!`
+                  ? '关注更多系统与商业笔记'
+                  : 'Explore more systems & commercial resources'
                 : lang === 'zh'
-                  ? '点一下小红心留个印记。'
-                  : 'Tap the heart to leave a spark.'}
-            </div>
+                  ? '查看我的开源项目与模板资源'
+                  : 'Explore open-source tools & templates'}
+            </h2>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              {isWechatEssay
+                ? lang === 'zh'
+                  ? '本站汇集了我的开源工具、开发模板与专栏合集，支持 RSS 订阅。'
+                  : 'Browse developer templates, open-source projects, and subscribe via RSS.'
+                : lang === 'zh'
+                  ? '如果你在用 Vue 3 / TypeScript 或做独立游戏开发，可以看看这里的开源组件与源码模板。'
+                  : 'Check out Vetra-UI, indie game asset tooling, and starter templates.'}
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2.5">
+            <a
+              href="/products/"
+              onClick={(e) => handleSpaLinkClick(e, '/products/', onNavigatePath)}
+              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--text-primary)] px-4 py-2 text-sm font-medium text-[var(--bg-canvas)] transition-opacity hover:opacity-85"
+            >
+              {lang === 'zh' ? '浏览资源与商店' : 'Browse Products'}
+            </a>
+            <a
+              href={PROFILE.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-md border border-[var(--border-soft)] px-3.5 py-2 text-sm text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
+            >
+              GitHub
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
+      </aside>
 
-        <button
-          type="button"
-          onClick={onOpenStore}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#6C5CE7] to-[#E85D4A] px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-transform hover:scale-105"
-        >
-          <Sparkles className="h-4 w-4" />
-          {lang === 'zh' ? '逛逛免费资源与模板' : 'Explore Free Resources'}
-          <ArrowUpRight className="h-4 w-4" />
-        </button>
-      </div>
-    </motion.article>
+      {/* Related Posts */}
+      {relatedPosts.length > 0 && (
+        <section className="mt-12 border-t border-[var(--border-soft)] pt-8">
+          <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
+            {lang === 'zh' ? '相关文章' : 'Related Reading'}
+          </h2>
+          <ul className="mt-4 divide-y divide-[var(--border-soft)]">
+            {relatedPosts.map((rel) => (
+              <li key={rel.slug} className="py-3">
+                <a
+                  href={`/posts/${encodeURIComponent(rel.slug)}/`}
+                  onClick={(e) =>
+                    handleSpaLinkClick(e, `/posts/${encodeURIComponent(rel.slug)}/`, onNavigatePath)
+                  }
+                  className="group flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline"
+                >
+                  <span className="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-coral)]">
+                    {rel.title}
+                  </span>
+                  <span className="shrink-0 font-mono-code text-xs text-[var(--text-muted)]">
+                    {rel.date}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
   )
 }

@@ -9,20 +9,20 @@ export const PROFILE = {
   handle: 'elysianx',
   name: 'elysianx',
   tagline: {
-    en: 'CS Undergrad · Indie Builder · Open Source',
-    zh: 'CS 本科生 · 独立开发者 · 开源创作者',
+    en: 'CS Undergrad · Systems & Indie Builder · Writer',
+    zh: '计算机科学 · 系统工程与独立开发 · 专栏写作',
   },
   location: {
-    en: 'Hong Kong',
-    zh: '香港',
+    en: 'Remote / CN',
+    zh: '国内 · 远程开发',
   },
   status: {
-    en: 'Shipping Vetra-UI, cozy games & cross-platform essays',
-    zh: '持续更新 Vetra-UI、独立小游戏与全平台专栏',
+    en: 'Building Vetra-UI, developer tools & long-form essays',
+    zh: '持续迭代 Vetra-UI、开发者工具与商业历史专栏',
   },
   bio: {
-    en: 'CS undergrad in Hong Kong. I build native Vue 3 liquid-glass UI (Vetra-UI), ship cozy browser games on itch.io, and sync engineering & business-history essays from X, dev.to, and WeChat.',
-    zh: '常驻香港的 CS 本科生。打造原生 Vue 3 液态玻璃组件库 Vetra-UI、在 itch.io 发布独立小游戏，并把发在 X、dev.to 与公众号的文章和免费资源统一归档在这里。',
+    en: 'CS undergraduate and independent builder. I build native Vue 3 UI primitives (Vetra-UI), ship browser indie games, contribute to open-source AI/systems repositories, and publish long-form essays on systems engineering, financial history, and decision-making.',
+    zh: '计算机科学本科背景，独立开发者与专栏作者。长期关注 C++/Linux 系统工程、AI Agent 工具链、独立游戏开发，并持续撰写商业史与认知决策长文，所有工程实践与开源资源均在此站统一归档。',
   },
   links: {
     vetra: 'https://vetra-ui.pages.dev/',
@@ -36,38 +36,119 @@ export const PROFILE = {
   },
 }
 
+export interface ResumeEntry {
+  label: BilingualText
+  title: BilingualText
+  detail: BilingualText
+}
+
+export const RESUME_SUMMARY: ResumeEntry[] = [
+  {
+    label: { en: 'Focus', zh: '工程方向' },
+    title: {
+      en: 'Systems Engineering, AI Tooling & Frontend Architecture',
+      zh: 'C++ / Linux 系统编程、AI Agent 工具链与前端架构',
+    },
+    detail: {
+      en: 'Hands-on with C++, Linux systems programming, Python/FastAPI, TypeScript, Vue 3, React, Docker, Redis, and SQLite.',
+      zh: '主攻 C++、Linux 系统底层与 Python/FastAPI 后端服务，熟悉 TypeScript、Vue 3 / React 工程化与容器部署。',
+    },
+  },
+  {
+    label: { en: 'Open Source', zh: '开源贡献' },
+    title: {
+      en: 'Production PRs merged across 6k+ star AI & platform repos',
+      zh: '向多个开源项目提交合并 PR（最高 6.1k Stars）',
+    },
+    detail: {
+      en: 'Contributed Docker Compose healthcheck & cache volumes to openmed (6.1k stars), health endpoints to Prism-platform, and SQLite graph fixes to RAG-CHAT.',
+      zh: '为 openmed（6.1k★）贡献 Docker 与健康检查配置，为 Prism-platform 与 RAG-CHAT 修复监控接口及 SQLite 兼容问题。',
+    },
+  },
+  {
+    label: { en: 'Shipped', zh: '上线作品' },
+    title: {
+      en: 'Vetra-UI, Eido Studio, Multi-Robot Dispatch & Indie Games',
+      zh: 'Vetra-UI 组件库、Eido 创作工具、多机调度仿真与独立游戏',
+    },
+    detail: {
+      en: 'End-to-end delivery from WebGL2 shaders and ROS2 scheduling abstractions to live browser games on itch.io.',
+      zh: '具备从 WebGL2 交互渲染、ROS2 集群调度抽象到完整 Web 产品及独立游戏上线的全链路交付经验。',
+    },
+  },
+  {
+    label: { en: 'Writing', zh: '技术与写作' },
+    title: {
+      en: 'Technical Logs & Business-History Column ("Odysseus Long Night")',
+      zh: '技术踩坑笔记与独立商业历史专栏「奥德修斯的长夜」',
+    },
+    detail: {
+      en: 'Publishing C++ systems notes alongside historical case studies on financial cycles, organizational behavior, and cognitive biases.',
+      zh: '持续输出 C++ 内存与容器工程笔记，以及金融史、组织心理学与长周期决策分析。',
+    },
+  },
+]
+
 export interface StoreItem {
   id: string
   category: 'free' | 'template'
-  emoji: string
   title: BilingualText
   desc: BilingualText
   badge: BilingualText
   priceLabel: BilingualText
   highlights: { en: string[]; zh: string[] }
+  buyNote?: BilingualText
   primaryCta: { label: BilingualText; url: string }
   secondaryCta?: { label: BilingualText; url: string }
-  accentClass: string
 }
 
 export const STORE_ITEMS: StoreItem[] = [
   {
+    id: 'vetra-pro-templates',
+    category: 'template',
+    title: {
+      en: 'Vetra-UI Starter Templates (Vue 3)',
+      zh: 'Vetra-UI 整站源码模板包（Vue 3）',
+    },
+    desc: {
+      en: 'Production-ready portfolio, indie product landing page, and dashboard templates built on Vetra-UI. Clean TypeScript source ready to customize.',
+      zh: '基于 Vetra-UI 打造的独立开发者主页、产品落地页与仪表盘整站源码模板，结构清晰，改文案即可部署上线。',
+    },
+    badge: { en: 'Commercial', zh: '商业资源' },
+    priceLabel: { en: 'EARLY ACCESS', zh: '预约购买' },
+    highlights: {
+      en: ['Portfolio + Product Landing + Link Hub layouts', 'Light & Dark presets', 'Clean Vue 3 + TypeScript source code'],
+      zh: ['含个人作品集 / 产品落地页 / 资源中枢三套布局', '亮色暖纸与暗夜双主题预设', '完整 Vue 3 + TypeScript 源码交付'],
+    },
+    buyNote: {
+      en: 'Direct purchase checkout coming soon (Stripe / Lemon Squeezy). Contact via email or X for immediate access or custom setup.',
+      zh: '站内直购结账通道即将上线（支持微信/支付宝及海外卡）；如需抢先获取源码或定制搭建，可直接邮件或私信联系。',
+    },
+    primaryCta: {
+      label: { en: 'Request Access / Buy', zh: '联系购买 / 预约' },
+      url: 'mailto:elysianx138@gmail.com?subject=Vetra-UI%20Starter%20Templates',
+    },
+    secondaryCta: {
+      label: { en: 'Preview Vetra-UI', zh: '查看组件演示' },
+      url: 'https://vetra-ui.pages.dev/',
+    },
+  },
+  {
     id: 'vetra-ui',
     category: 'free',
-    emoji: '🫧',
     title: {
       en: 'Vetra-UI — Vue 3 Liquid Glass',
       zh: 'Vetra-UI — Vue 3 液态玻璃组件库',
     },
     desc: {
       en: 'Native Vue 3 liquid-glass components powered by WebGL2 refraction and spring physics. Zero React, Three.js, or Tailwind runtime lock-in.',
-      zh: '原生 Vue 3 液态玻璃组件库，保留 WebGL2 实时折射与弹簧动效，无需 React / Three.js / Tailwind 运行时依赖。',
+      zh: '原生 Vue 3 液态玻璃组件库，采用 WebGL2 实时折射与弹簧物理动效，不绑定 React / Three.js / Tailwind 运行时。',
     },
     badge: { en: 'Open Source', zh: '开源免费' },
     priceLabel: { en: 'FREE', zh: '免费' },
     highlights: {
       en: ['20+ glass components & motion primitives', 'Live interactive docs & playground', 'MIT-friendly local package build'],
-      zh: ['20+ 液态玻璃组件与弹簧动效原语', '完整在线文档与实时交互演示站', '支持本地打包直接接入 Vue 3.5 项目'],
+      zh: ['20+ 组件与弹簧动效原语', '完整在线文档与实时交互演示站', '支持本地打包直接接入 Vue 3.5 项目'],
     },
     primaryCta: {
       label: { en: 'Live Demo', zh: '在线体验' },
@@ -77,83 +158,50 @@ export const STORE_ITEMS: StoreItem[] = [
       label: { en: 'GitHub', zh: '源码仓库' },
       url: 'https://github.com/elysianx138/Vetra-UI',
     },
-    accentClass: 'from-[#6C5CE7]/15 via-[#8B7CF6]/5 to-transparent',
   },
   {
     id: 'extracting-asset-skill',
     category: 'free',
-    emoji: '🧩',
     title: {
       en: 'extracting-asset-skill',
       zh: 'AI 游戏资产提取 Agent Skill',
     },
     desc: {
       en: 'Open-source Agent Skill that extracts reusable 3D procedural models & UI feel from finished games into an AI-searchable library.',
-      zh: '开源 Agent Skill：把已完工游戏里的 3D 模型和 UI 交互手感沉淀为可复用、可搜索的资产库。',
+      zh: '开源 Agent Skill：把已完工游戏里的 3D 模型和 UI 交互手感沉淀为可复用、可检索的本地资产库。',
     },
-    badge: { en: 'Agent Skill', zh: '免费工具' },
+    badge: { en: 'Agent Skill', zh: '开源工具' },
     priceLabel: { en: 'FREE', zh: '免费' },
     highlights: {
       en: ['Universal Base + Style Pack architecture', 'Line-number CLI index for AI agents', 'Zero-PNG live Three.js showroom'],
       zh: ['通用底座 + 风格包双层解耦架构', 'AI 友好的行号级 CLI 检索', '零 PNG 实时 3D 预览展厅'],
     },
     primaryCta: {
-      label: { en: 'Get Skill Free', zh: '免费获取' },
+      label: { en: 'Get on GitHub', zh: 'GitHub 获取' },
       url: 'https://github.com/elysianx138/awesome-extracting-asset-skill',
     },
-    accentClass: 'from-[#2F855A]/15 via-[#4ADE80]/5 to-transparent',
   },
   {
     id: 'eido-studio',
     category: 'free',
-    emoji: '🎨',
     title: {
       en: 'Eido — Private AI OC Studio',
       zh: 'Eido — 私密 OC 创作工作室',
     },
     desc: {
       en: 'Subscription-free, 100% private AI art & storytelling studio built for Original Character (OC) creators and writers.',
-      zh: '免订阅、100% 私密的 AI 角色与故事创作工具，面向 OC 创作者与小说作者，永久积分不过期。',
+      zh: '免订阅、私密优先的 AI 角色与故事创作工具，面向 OC 创作者与作者群体，积分永久有效。',
     },
     badge: { en: 'Web App', zh: '在线产品' },
     priceLabel: { en: 'FREE TRIAL', zh: '免费试用' },
     highlights: {
       en: ['Multi-OC consistency in one frame', 'Never trains on user creations', 'Free local export for cards & badges'],
-      zh: ['多角色同框一致性控制', '严格私密，绝不用于模型训练', '角色卡/拍立得/吧唧图免费本地导出'],
+      zh: ['多角色同框一致性控制', '严格私密，绝不用于模型训练', '支持角色卡等本地导出'],
     },
     primaryCta: {
-      label: { en: 'Open Eido', zh: '立即体验' },
+      label: { en: 'Open Eido', zh: '打开 Eido' },
       url: 'https://eidooc.com',
     },
-    accentClass: 'from-[#E85D4A]/15 via-[#F27260]/5 to-transparent',
-  },
-  {
-    id: 'vetra-pro-templates',
-    category: 'template',
-    emoji: '✨',
-    title: {
-      en: 'Vetra-UI Starter Templates (Vue 3)',
-      zh: 'Vetra-UI 高颜值整站模板包（Vue 3）',
-    },
-    desc: {
-      en: 'Production-ready Liquid Glass portfolio, indie product landing page, and SaaS dashboard templates built on Vetra-UI.',
-      zh: '基于 Vetra-UI 打造的独立开发者主页、设计师作品集与产品落地页整站源码模板，改文案即上线。',
-    },
-    badge: { en: 'Pro Template', zh: '商业模板' },
-    priceLabel: { en: 'EARLY ACCESS', zh: '筹备中 · 预约' },
-    highlights: {
-      en: ['Portfolio + SaaS Landing + Link Hub', 'Light & Dark liquid-glass presets', 'Clean Vue 3 + TypeScript source code'],
-      zh: ['含个人作品集 / 产品官网 / 资源中枢三套布局', '亮色暖纸与暗夜玻璃双主题预设', '干净的 Vue 3 + TypeScript 源码'],
-    },
-    primaryCta: {
-      label: { en: 'DM on X for Early Access', zh: '联系预约 / 定制' },
-      url: 'https://x.com/Elysianx1f',
-    },
-    secondaryCta: {
-      label: { en: 'Preview Vetra-UI', zh: '先看组件演示' },
-      url: 'https://vetra-ui.pages.dev/',
-    },
-    accentClass: 'from-[#D97706]/15 via-[#F59E0B]/5 to-transparent',
   },
 ]
 
@@ -162,36 +210,27 @@ export const INDIE_GAMES = [
     title: 'Derpy Blobs',
     desc: {
       en: 'A squishy, physics-based cozy blob-merge puzzle game built for instant browser joy and tactile bounce.',
-      zh: '软萌物理合成小游戏，主打解压的 Q 弹手感与打开即玩的轻松节奏。',
+      zh: '物理合成网页小游戏，主打 Q 弹反馈手感与轻量解压玩法。',
     },
     tag: { en: 'Physics Puzzle', zh: '物理合成' },
-    emoji: '🫧',
-    accentBg: 'from-[#E85D4A]/15 to-[#F27260]/5',
-    badgeClass: 'bg-[#E85D4A]/15 text-[#D44A37] dark:text-[#F89687]',
     url: 'https://elysianx1f.itch.io',
   },
   {
     title: 'Drift Diary',
     desc: {
       en: 'A tiny, meditative 3D floating island builder with warm atmospheric lighting and zero-stress pacing.',
-      zh: '治愈系 3D 浮空岛建造小品，程序化 Three.js 场景搭配温暖氛围光影。',
+      zh: '3D 浮空岛建造小品，使用程序化 Three.js 场景搭建氛围光影。',
     },
-    tag: { en: 'Cozy 3D', zh: '治愈 3D' },
-    emoji: '🏝️',
-    accentBg: 'from-[#2F855A]/15 to-[#4ADE80]/5',
-    badgeClass: 'bg-[#2F855A]/15 text-[#236B46] dark:text-[#7CE0A8]',
+    tag: { en: 'Cozy 3D', zh: '3D 建造' },
     url: 'https://elysianx1f.itch.io',
   },
   {
     title: 'DNA Evolution',
     desc: {
       en: 'Fast, experimental arcade browser game exploring playful evolutionary loops and quick restarts.',
-      zh: '快节奏实验性街机网页游戏，探索趣味进化循环与极速重开体验。',
+      zh: '实验性街机网页游戏，探索进化循环机制与极速重开体验。',
     },
-    tag: { en: 'Arcade Experiment', zh: '街机实验' },
-    emoji: '🧬',
-    accentBg: 'from-[#6C5CE7]/15 to-[#8B7CF6]/5',
-    badgeClass: 'bg-[#6C5CE7]/15 text-[#5A4AD1] dark:text-[#B2A7FA]',
+    tag: { en: 'Arcade', zh: '街机实验' },
     url: 'https://elysianx1f.itch.io',
   },
 ]
@@ -225,7 +264,6 @@ export const OPEN_SOURCE_PRS = [
 
 export interface GithubExperiment {
   name: string
-  emoji: string
   desc: BilingualText
   url: string
   demoUrl?: string
@@ -234,7 +272,6 @@ export interface GithubExperiment {
 export const GITHUB_EXPERIMENTS: GithubExperiment[] = [
   {
     name: 'Vetra-UI (Vue 3 Liquid Glass)',
-    emoji: '🫧',
     desc: {
       en: 'Native Vue 3 liquid-glass component library with WebGL2 refraction & spring motion.',
       zh: '原生 Vue 3 液态玻璃组件库，带 WebGL2 折射与弹簧物理动效。',
@@ -244,7 +281,6 @@ export const GITHUB_EXPERIMENTS: GithubExperiment[] = [
   },
   {
     name: 'awesome-extracting-asset-skill',
-    emoji: '🧩',
     desc: {
       en: 'Open-source Agent Skill: Universal Base + Style Pack + Zero-PNG live showroom.',
       zh: '开源 Agent Skill：通用底座 + 风格包 + 零 PNG 实时展厅。',
@@ -253,7 +289,6 @@ export const GITHUB_EXPERIMENTS: GithubExperiment[] = [
   },
   {
     name: 'Mini_Dispatch',
-    emoji: '🤖',
     desc: {
       en: 'Multi-robot inspection dispatch simulator (ROS2 cluster scheduling abstraction).',
       zh: '多机器人巡检调度仿真器（ROS2 集群任务分配与路径规划抽象）。',
@@ -262,7 +297,6 @@ export const GITHUB_EXPERIMENTS: GithubExperiment[] = [
   },
   {
     name: 'Linux-system-lab',
-    emoji: '🐧',
     desc: {
       en: 'Hands-on C++ and Linux systems learning notes.',
       zh: 'C++ 与 Linux 系统编程实战笔记。',
@@ -271,7 +305,6 @@ export const GITHUB_EXPERIMENTS: GithubExperiment[] = [
   },
   {
     name: 'Eido (eidooc.com)',
-    emoji: '🎨',
     desc: {
       en: 'Private AI art & OC storytelling side project.',
       zh: '私密 AI 角色绘画与故事创作项目。',

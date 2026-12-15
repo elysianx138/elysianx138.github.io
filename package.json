@@ -5,13 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@ui-sdk/core": "^0.1.0-beta.13",
-    "@ui-sdk/react": "^0.1.0-beta.13",
-    "framer-motion": "^12.4.7",
     "lucide-react": "^0.475.0",
     "marked": "^15.0.7",
     "react": "^19.0.0",
