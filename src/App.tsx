@@ -9,6 +9,7 @@ import {
   Lang,
   OPEN_SOURCE_PRS,
   PROFILE,
+  DRAGONBENCH,
   RESUME_SUMMARY,
   STORE_ITEMS,
   TECH_STACK,
@@ -146,6 +147,11 @@ export default function App() {
     window.scrollTo({ top: 0 })
   }
 
+  useEffect(() => {
+    if (route.tab === 'projects' && window.location.hash === '#dragonbench')
+      document.getElementById('dragonbench')?.scrollIntoView()
+  }, [route.tab])
+
   const activePost = route.slug ? getPostBySlug(route.slug) : undefined
   const relatedPosts = useMemo(
     () => (activePost ? getRelatedPosts(activePost, allPosts, 3) : []),
@@ -253,11 +259,11 @@ export default function App() {
 
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
                 {PROFILE.bio[lang]}
-                {' '}
-                <a href="/projects/" className="underline underline-offset-4 hover:text-[var(--text-primary)]">
-                  {PROFILE.status[lang]}
-                </a>
               </p>
+              <a href="/projects/#dragonbench" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-coral)] hover:underline underline-offset-4">
+                <span className="size-2 shrink-0 rounded-full bg-current" />
+                {PROFILE.status[lang]} →
+              </a>
 
               <div className="mt-6 flex flex-wrap items-center gap-2.5 text-sm">
                 <a
@@ -372,6 +378,12 @@ export default function App() {
                   </a>
                 </div>
                 <div className="space-y-3">
+                  <a href="/projects/#dragonbench" className="block rounded-lg border border-[var(--border-soft)] bg-[var(--bg-card)] p-4 hover:border-[var(--accent-coral)]">
+                    <div className="flex items-center justify-between gap-2 font-semibold">
+                      DragonBench <span className="text-xs text-[var(--accent-coral)]">{lang === 'zh' ? '正在开发 →' : 'In progress →'}</span>
+                    </div>
+                    <p className="mt-1 text-sm text-[var(--text-secondary)]">{lang === 'zh' ? '四个智能体如何在 Minecraft 中合作击败末影龙？' : 'How can four agents work together to defeat the Ender Dragon in Minecraft?'}</p>
+                  </a>
                   {GITHUB_EXPERIMENTS.slice(0, 4).map((proj) => (
                     <a
                       key={proj.name}
@@ -554,6 +566,15 @@ export default function App() {
                 </a>
               </div>
             </header>
+
+            <section id="dragonbench" className="scroll-mt-24 border-l-2 border-[var(--accent-coral)] pl-5">
+              <p className="text-sm font-medium text-[var(--accent-coral)]">{DRAGONBENCH.label[lang]}</p>
+              <h2 className="mt-2 font-display text-xl font-bold">{DRAGONBENCH.title[lang]}</h2>
+              <p className="mt-3 max-w-2xl leading-7 text-[var(--text-secondary)]">{DRAGONBENCH.detail[lang]}</p>
+              <a className="mt-4 inline-flex items-center gap-1 text-sm font-semibold underline underline-offset-4" href="https://github.com/elysianx138/Multi-Agent-MC-Community" target="_blank" rel="noopener noreferrer">
+                {lang === 'zh' ? 'GitHub 私有仓库（仅限获邀成员）' : 'GitHub · Private repository (members only)'} <ArrowUpRight className="size-4" />
+              </a>
+            </section>
 
             {/* Scannable Resume / Proof of Work */}
             <section>
