@@ -253,6 +253,10 @@ export default function App() {
 
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
                 {PROFILE.bio[lang]}
+                {' '}
+                <a href="/projects/" className="underline underline-offset-4 hover:text-[var(--text-primary)]">
+                  {PROFILE.status[lang]}
+                </a>
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-2.5 text-sm">

@@ -17,8 +17,8 @@ export const PROFILE = {
     zh: '国内 · 远程开发',
   },
   status: {
-    en: 'Building Vetra-UI, developer tools & long-form essays',
-    zh: '持续迭代 Vetra-UI、开发者工具与商业历史专栏',
+    en: 'Building DragonBench to study multi-agent planning in Minecraft',
+    zh: '正在开发 DragonBench，研究 Minecraft 中的多智能体协作',
   },
   bio: {
     en: 'CS undergraduate and independent builder. I build native Vue 3 UI primitives (Vetra-UI), ship browser indie games, contribute to open-source AI/systems repositories, and publish long-form essays on systems engineering, financial history, and decision-making.',
@@ -43,6 +43,14 @@ export interface ResumeEntry {
 }
 
 export const RESUME_SUMMARY: ResumeEntry[] = [
+  {
+    label: { en: 'In progress', zh: '正在开发' },
+    title: { en: 'DragonBench · Multi-agent planning in Minecraft', zh: 'DragonBench · Minecraft 多智能体协作评测' },
+    detail: {
+      en: 'In DragonBench, teams of four agents try to defeat the Ender Dragon in Minecraft survival mode. I compare progress, time and cost across different routes. In LiveCraft, I also test how custom skills affect a single agent building a house.',
+      zh: '我在开发 DragonBench，让四个智能体在 Minecraft 生存模式中组队挑战末影龙。它们可以选择不同路线，我用任务进度、耗时和成本比较各队的长期规划能力。近期也在 LiveCraft 中测试自研技能对单个智能体建房的影响。',
+    },
+  },
   {
     label: { en: 'Focus', zh: '工程方向' },
     title: {

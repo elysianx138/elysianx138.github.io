@@ -163,7 +163,7 @@ async function run() {
   }
 
   // 1. Homepage (/)
-  const homeBody = `<div class="flex min-h-screen flex-col">${renderShellHeader()}<main class="mx-auto max-w-4xl flex-1 px-5 py-12"><section><h1>${escapeHtml(config.SITE_NAME)}</h1><p>${escapeHtml(config.SITE_DESCRIPTION)}</p><p><a href="/projects/">项目与简历</a> · <a href="/products/">资源与商店</a> · <a href="/writing/">全部文章</a> · <a href="/rss.xml">RSS</a></p></section><section><h2>最新文章</h2><ul>${posts
+  const homeBody = `<div class="flex min-h-screen flex-col">${renderShellHeader()}<main class="mx-auto max-w-4xl flex-1 px-5 py-12"><section><h1>${escapeHtml(config.SITE_NAME)}</h1><p>${escapeHtml(config.SITE_DESCRIPTION)}</p><p><a href="/projects/">正在开发 DragonBench · 查看项目与简历</a> · <a href="/products/">资源与商店</a> · <a href="/writing/">全部文章</a> · <a href="/rss.xml">RSS</a></p></section><section><h2>最新文章</h2><ul>${posts
     .slice(0, 8)
     .map(
       (p) =>
@@ -227,12 +227,12 @@ async function run() {
   // 3. Projects & Resume (/projects/)
   const projectsDir = resolve(distDir, 'projects')
   await mkdir(projectsDir, { recursive: true })
-  const projectsBody = `<div class="flex min-h-screen flex-col">${renderShellHeader()}<main class="mx-auto max-w-4xl flex-1 px-5 py-10"><h1>项目与工程履历</h1><p>C++ / Linux 系统工程、Vetra-UI (Vue 3 液态玻璃组件库)、awesome-extracting-asset-skill、Mini_Dispatch、Eido，以及 openmed / Prism-platform / RAG-CHAT 开源贡献。</p><p>联系邮箱：elysianx138@gmail.com</p></main>${renderShellFooter(config)}</div>`
+  const projectsBody = `<div class="flex min-h-screen flex-col">${renderShellHeader()}<main class="mx-auto max-w-4xl flex-1 px-5 py-10"><h1>项目与工程履历</h1><h2>DragonBench · Minecraft 多智能体协作评测</h2><p>我在开发 DragonBench，让四个智能体在 Minecraft 生存模式中组队挑战末影龙。它们可以选择不同路线，我用任务进度、耗时和成本比较各队的长期规划能力。近期也在 LiveCraft 中测试自研技能对单个智能体建房的影响。</p><p>C++ / Linux 系统工程、Vetra-UI (Vue 3 液态玻璃组件库)、awesome-extracting-asset-skill、Mini_Dispatch、Eido，以及 openmed / Prism-platform / RAG-CHAT 开源贡献。</p><p>联系邮箱：elysianx138@gmail.com</p></main>${renderShellFooter(config)}</div>`
   await writeFile(
     resolve(projectsDir, 'index.html'),
     buildPageHtml(template, {
       title: `项目与简历 — ${config.SITE_NAME}`,
-      description: 'elysianx 工程履历、开源项目（Vetra-UI、Agent Skill、ROS2 调度仿真）、社区 PR 与独立游戏作品集。',
+      description: 'ElysianX 的 DragonBench 多智能体评测、开源项目（Vetra-UI、Agent Skill、ROS2 调度仿真）、社区 PR 与独立游戏作品集。',
       canonicalUrl: `${config.SITE_URL}/projects/`,
       ogType: 'profile',
       ogImage: defaultOgImage,
