@@ -1,3 +1,4 @@
+import { ProjectArt } from './components/ProjectArt'
 import React, { useEffect, useMemo, useState } from 'react'
 import { ArrowUpRight, Check, Copy, Mail, Rss, Search } from 'lucide-react'
 import { Navbar, NavTab } from './components/Navbar'
@@ -238,212 +239,50 @@ export default function App() {
             onNavigatePath={navigateTo}
           />
         ) : route.tab === 'home' ? (
-          <div className="mx-auto max-w-4xl px-5 py-12">
-            {/* Hero / Identity */}
-            <section className="border-b border-[var(--border-soft)] pb-10">
-              <div className="flex items-center gap-4">
-                <img
-                  src="/avatar.jpg"
-                  alt="elysianx"
-                  className="h-14 w-14 rounded-full border border-[var(--border-soft)] object-cover"
-                />
-                <div>
-                  <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-                    {PROFILE.name}
-                  </h1>
-                  <p className="mt-1 font-mono-code text-xs text-[var(--text-muted)]">
-                    {PROFILE.tagline[lang]}
-                  </p>
+          <div className="home-shell">
+            <section className="intro">
+              <img src="/avatar.jpg" alt="" width="96" height="96" />
+              <div>
+                <h1 className="font-display">{lang === 'zh' ? '你好，我是 ' : 'Hi, I’m '}ElysianX<span>.</span></h1>
+                <p>{lang === 'zh' ? '我研究 AI 智能体，做开源工具和独立游戏。也写商业史，聊聊人们如何做决定。' : 'I study AI agents, build open-source tools and make indie games. I also write about business history and the decisions people make.'}</p>
+                <div className="contact-row">
+                  <a href={PROFILE.links.github}>GitHub <ArrowUpRight /></a>
+                  <a href={PROFILE.links.twitter}>X <ArrowUpRight /></a>
+                  <a href={PROFILE.links.email}><Mail /> Email</a>
+                  <button onClick={handleCopyEmail} aria-label={lang === 'zh' ? '复制邮箱' : 'Copy email'}>{copiedEmail ? <Check /> : <Copy />}</button>
+                  <a href="/rss.xml"><Rss /> RSS</a>
                 </div>
-              </div>
-
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
-                {PROFILE.bio[lang]}
-              </p>
-              <a href="/projects/#dragonbench" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-coral)] hover:underline underline-offset-4">
-                <span className="size-2 shrink-0 rounded-full bg-current" />
-                {PROFILE.status[lang]} →
-              </a>
-
-              <div className="mt-6 flex flex-wrap items-center gap-2.5 text-sm">
-                <a
-                  href="/projects/"
-                  onClick={(e) => handleSpaLinkClick(e, '/projects/', navigateTo)}
-                  className="rounded-md bg-[var(--text-primary)] px-3.5 py-1.5 font-medium text-[var(--bg-canvas)] transition-opacity hover:opacity-85"
-                >
-                  {lang === 'zh' ? '项目与简历' : 'Projects & CV'}
-                </a>
-                <a
-                  href="/products/"
-                  onClick={(e) => handleSpaLinkClick(e, '/products/', navigateTo)}
-                  className="rounded-md border border-[var(--border-soft)] bg-[var(--bg-card)] px-3.5 py-1.5 text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
-                >
-                  {lang === 'zh' ? '获取资源 / 模板' : 'Resources & Store'}
-                </a>
-                <a
-                  href={PROFILE.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-md border border-[var(--border-soft)] px-3 py-1.5 text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
-                >
-                  GitHub <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href="/rss.xml"
-                  className="inline-flex items-center gap-1 rounded-md border border-[var(--border-soft)] px-3 py-1.5 text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
-                >
-                  <Rss className="h-3.5 w-3.5" /> RSS
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-soft)] px-3 py-1.5 text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
-                >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-[var(--accent-sage)]" />
-                      <span>{lang === 'zh' ? '已复制邮箱' : 'Copied'}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>{lang === 'zh' ? '联系邮箱' : 'Email'}</span>
-                    </>
-                  )}
-                </button>
               </div>
             </section>
-
-            {/* Latest Writing */}
-            <section className="border-b border-[var(--border-soft)] py-10">
-              <div className="mb-5 flex items-baseline justify-between">
-                <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-                  {lang === 'zh' ? '最新文章' : 'Latest Writing'}
-                </h2>
-                <a
-                  href="/writing/"
-                  onClick={(e) => handleSpaLinkClick(e, '/writing/', navigateTo)}
-                  className="text-sm text-[var(--accent-coral)] hover:underline"
-                >
-                  {lang === 'zh' ? `全部 (${allPosts.length}) →` : `All (${allPosts.length}) →`}
+            <section>
+              <div className="section-line">
+                <h2>{lang === 'zh' ? '精选项目' : 'Selected projects'}</h2>
+                <a href="/projects/">{lang === 'zh' ? '全部项目' : 'All projects'} →</a>
+              </div>
+              <div className="features">
+                <a href="/projects/#dragonbench">
+                  <ProjectArt dragon />
+                  <h3>DragonBench <span className="live">{lang === 'zh' ? '正在开发' : 'In progress'}</span><ArrowUpRight /></h3>
+                  <p>{lang === 'zh' ? '四个 AI 智能体，如何在 Minecraft 里合作击败末影龙？' : 'How can four AI agents work together to defeat the Ender Dragon in Minecraft?'}</p>
+                </a>
+                <a href={PROFILE.links.github + '/c7s'}>
+                  <ProjectArt />
+                  <h3>c7s <ArrowUpRight /></h3>
+                  <p>{lang === 'zh' ? '用 AI 分析公众号和 X 的数据，数据保存在本地。' : 'Compare WeChat and X analytics locally and explore your data with AI via MCP.'}</p>
                 </a>
               </div>
-
-              <ul className="divide-y divide-[var(--border-soft)]">
-                {latestPosts.map((post) => (
-                  <li key={post.slug} className="py-3.5">
-                    <a
-                      href={`/posts/${encodeURIComponent(post.slug)}/`}
-                      onClick={(e) =>
-                        handleSpaLinkClick(
-                          e,
-                          `/posts/${encodeURIComponent(post.slug)}/`,
-                          navigateTo
-                        )
-                      }
-                      className="group block"
-                    >
-                      <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-                        <span className="font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-coral)]">
-                          {post.title}
-                        </span>
-                        <span className="shrink-0 font-mono-code text-xs text-[var(--text-muted)]">
-                          {post.date}
-                        </span>
-                      </div>
-                      {post.summary && (
-                        <p className="mt-1 line-clamp-2 text-sm text-[var(--text-secondary)]">
-                          {post.summary}
-                        </p>
-                      )}
-                    </a>
-                  </li>
-                ))}
-              </ul>
             </section>
-
-            {/* Selected Projects & Products */}
-            <section className="grid gap-10 py-10 md:grid-cols-2">
-              <div>
-                <div className="mb-4 flex items-baseline justify-between">
-                  <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-                    {lang === 'zh' ? '代表项目' : 'Selected Projects'}
-                  </h2>
-                  <a
-                    href="/projects/"
-                    onClick={(e) => handleSpaLinkClick(e, '/projects/', navigateTo)}
-                    className="text-sm text-[var(--accent-coral)] hover:underline"
-                  >
-                    {lang === 'zh' ? '完整履历 →' : 'Resume & PRs →'}
-                  </a>
-                </div>
-                <div className="space-y-3">
-                  <a href="/projects/#dragonbench" className="block rounded-lg border border-[var(--border-soft)] bg-[var(--bg-card)] p-4 hover:border-[var(--accent-coral)]">
-                    <div className="flex items-center justify-between gap-2 font-semibold">
-                      DragonBench <span className="text-xs text-[var(--accent-coral)]">{lang === 'zh' ? '正在开发 →' : 'In progress →'}</span>
-                    </div>
-                    <p className="mt-1 text-sm text-[var(--text-secondary)]">{lang === 'zh' ? '四个智能体如何在 Minecraft 中合作击败末影龙？' : 'How can four agents work together to defeat the Ender Dragon in Minecraft?'}</p>
-                  </a>
-                  {GITHUB_EXPERIMENTS.slice(0, 4).map((proj) => (
-                    <a
-                      key={proj.name}
-                      href={proj.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block rounded-lg border border-[var(--border-soft)] bg-[var(--bg-card)] p-4 transition-colors hover:border-[var(--text-muted)]"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-[var(--text-primary)]">{proj.name}</span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
-                      </div>
-                      <p className="mt-1 text-sm text-[var(--text-secondary)]">{proj.desc[lang]}</p>
-                    </a>
-                  ))}
-                </div>
+            <section>
+              <div className="section-line">
+                <h2>{lang === 'zh' ? '最近文章' : 'Recent writing'}</h2>
+                <a href="/writing/">{lang === 'zh' ? '全部文章' : 'All writing'} →</a>
               </div>
-
-              <div>
-                <div className="mb-4 flex items-baseline justify-between">
-                  <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-                    {lang === 'zh' ? '资源与工具' : 'Resources & Store'}
-                  </h2>
-                  <a
-                    href="/products/"
-                    onClick={(e) => handleSpaLinkClick(e, '/products/', navigateTo)}
-                    className="text-sm text-[var(--accent-coral)] hover:underline"
-                  >
-                    {lang === 'zh' ? '全部商品 →' : 'All Products →'}
-                  </a>
-                </div>
-                <div className="space-y-3">
-                  {STORE_ITEMS.slice(0, 3).map((item) => (
-                    <div
-                      key={item.id}
-                      className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-card)] p-4"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-[var(--text-primary)]">
-                          {item.title[lang]}
-                        </span>
-                        <span className="shrink-0 rounded bg-[var(--bg-subtle)] px-2 py-0.5 font-mono-code text-xs text-[var(--text-secondary)]">
-                          {item.priceLabel[lang]}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-sm text-[var(--text-secondary)]">{item.desc[lang]}</p>
-                      <div className="mt-2.5 flex gap-3 text-xs">
-                        <a
-                          href={item.primaryCta.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-medium text-[var(--accent-coral)] hover:underline"
-                        >
-                          {item.primaryCta.label[lang]} →
-                        </a>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              {latestPosts.map(post => (
+                <a className="story" key={post.slug} href={'/posts/' + encodeURIComponent(post.slug) + '/'}>
+                  <time dateTime={post.date}>{post.date.split('-').join('.')}</time>
+                  <span>{post.title}</span><span>↗</span>
+                </a>
+              ))}
             </section>
           </div>
         ) : route.tab === 'writing' ? (
@@ -568,6 +407,7 @@ export default function App() {
             </header>
 
             <section id="dragonbench" className="scroll-mt-24 border-l-2 border-[var(--accent-coral)] pl-5">
+              <ProjectArt dragon />
               <p className="text-sm font-medium text-[var(--accent-coral)]">{DRAGONBENCH.label[lang]}</p>
               <h2 className="mt-2 font-display text-xl font-bold">{DRAGONBENCH.title[lang]}</h2>
               <p className="mt-3 max-w-2xl leading-7 text-[var(--text-secondary)]">{DRAGONBENCH.detail[lang]}</p>
@@ -825,7 +665,7 @@ export default function App() {
 
       <footer className="border-t border-[var(--border-soft)] py-8">
         <div className="mx-auto flex max-w-4xl flex-col items-start justify-between gap-3 px-5 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center">
-          <span>© {new Date().getFullYear()} elysianx · Built with static HTML &amp; Markdown</span>
+          <span>© {new Date().getFullYear()} ElysianX</span>
           <div className="flex flex-wrap gap-4">
             <a href="/rss.xml" className="hover:text-[var(--text-primary)]">
               RSS

@@ -38,14 +38,14 @@ export const Navbar: React.FC<NavbarProps> = ({
       ? [
           { tab: 'home', href: '/', label: '首页' },
           { tab: 'writing', href: '/writing/', label: '文章' },
-          { tab: 'projects', href: '/projects/', label: '项目与简历' },
-          { tab: 'products', href: '/products/', label: '资源与商店' },
+          { tab: 'projects', href: '/projects/', label: '项目' },
+          { tab: 'products', href: '/products/', label: '资源' },
         ]
       : [
           { tab: 'home', href: '/', label: 'Home' },
           { tab: 'writing', href: '/writing/', label: 'Writing' },
           { tab: 'projects', href: '/projects/', label: 'Projects' },
-          { tab: 'products', href: '/products/', label: 'Products' },
+          { tab: 'products', href: '/products/', label: 'Resources' },
         ]
 
   return (
@@ -64,11 +64,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             alt="elysianx"
             className="h-7 w-7 rounded-full border border-[var(--border-soft)] object-cover"
           />
-          <span className="font-display text-base font-bold tracking-tight">elysianx</span>
+          <span className="font-display text-base font-bold tracking-tight">ElysianX</span>
         </a>
 
         <div className="flex min-w-0 items-center gap-1 overflow-x-auto sm:gap-2">
-          {navItems.map((item) => {
+          {navItems.filter(item => item.tab !== 'home').map((item) => {
             const active = isPostView ? item.tab === 'writing' : activeTab === item.tab
             return (
               <a
@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-current={active ? 'page' : undefined}
                 className={`shrink-0 rounded-md px-2.5 py-1.5 text-sm transition-colors ${
                   active
-                    ? 'bg-[var(--bg-subtle)] font-semibold text-[var(--text-primary)]'
+                    ? 'font-semibold text-[var(--accent-coral)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >

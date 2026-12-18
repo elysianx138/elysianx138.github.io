@@ -163,8 +163,8 @@ async function run() {
   }
 
   // 1. Homepage (/)
-  const homeBody = `<div class="flex min-h-screen flex-col">${renderShellHeader()}<main class="mx-auto max-w-4xl flex-1 px-5 py-12"><section><h1>${escapeHtml(config.SITE_NAME)}</h1><p>${escapeHtml(config.SITE_DESCRIPTION)}</p><p><a href="/projects/#dragonbench">正在开发 DragonBench →</a> · <a href="/products/">资源与商店</a> · <a href="/writing/">全部文章</a> · <a href="/rss.xml">RSS</a></p></section><section><h2>最新文章</h2><ul>${posts
-    .slice(0, 8)
+  const homeBody = `<div class="flex min-h-screen flex-col">${renderShellHeader()}<main class="mx-auto max-w-4xl flex-1 px-5 py-12"><section><h1>${escapeHtml(config.SITE_NAME)}</h1><p>${escapeHtml(config.SITE_DESCRIPTION)}</p><p><a href="/projects/#dragonbench">DragonBench · Minecraft 多智能体协作评测</a> · <a href="https://github.com/elysianx138/c7s">c7s · 创作者数据分析</a> · <a href="/products/">资源与商店</a> · <a href="/writing/">全部文章</a> · <a href="/rss.xml">RSS</a></p></section><section><h2>最新文章</h2><ul>${posts
+    .slice(0, 5)
     .map(
       (p) =>
         `<li><a href="/posts/${encodeURIComponent(p.slug)}/">${escapeHtml(p.title)}</a> <span>${escapeHtml(p.date)}</span><p>${escapeHtml(p.summary)}</p></li>`
