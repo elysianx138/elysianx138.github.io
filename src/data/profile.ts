@@ -274,6 +274,12 @@ export const OPEN_SOURCE_PRS = [
     pr: 'PR #564 · Add docker-compose.yml with HuggingFace cache volume & healthcheck',
   },
   {
+    repo: 'open-rmf/rmf_ros2',
+    stars: '126',
+    url: 'https://github.com/open-rmf/rmf_ros2/pull/627',
+    pr: 'PR #627 · Fix empty bid queue dereference in Auctioneer::receive_response',
+  },
+  {
     repo: 'NovaCode37/Prism-platform',
     stars: '242',
     url: 'https://github.com/NovaCode37/Prism-platform',
